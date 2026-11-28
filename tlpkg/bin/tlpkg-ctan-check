@@ -98,7 +98,7 @@ my @TLP_working = qw(
     baskervaldadf baskervaldx baskervillef
     basque-book basque-date bath-bst
     bbcard bbding bbm bbm-macros bbold bboldx bbold-type1 bchart bclogo
-    beamer beamer2thesis beamer-fuberlin beamer-reveal beamer-rl
+    beamer beamer2thesis beamer-fuberlin beamer-lzu beamer-reveal beamer-rl
     beamer-textbox-emph beamer-theme-albi beamer-tut-pt
     beamer-varbox beamer-verona
     beamerappendixnote beameraudience beamerauxtheme
@@ -224,7 +224,8 @@ my @TLP_working = qw(
     cmexb cmextra cmgraded cmll cmpica cmpj cmsd cmsrb cmtiup
     cmupint cnbwp cnltx cntformats cntperchap
     cochineal code-link codeanatomy codebox codedescribe codedoc
-    codehigh codemwe codepage codesection codicefiscaleitaliano
+    codehigh codehighlight codemwe codepage codesection codeverbatim
+    codicefiscaleitaliano
     coelacanth coffeestains collargs collcell collectbox collref
     colophon color-edits colorblind colordoc
     coloredbelts coloredtheorem colorframed
@@ -963,7 +964,8 @@ my @TLP_working = qw(
     tex4ebook texaccents texapi texblend texbytopic texchanges texcount
     texdate texdef texecole texdiff texdimens texdirflatten texdoc texdraw
     texfindpkg texfot texilikechaps texilikecover
-    texliveonfly texloganalyser texlogfilter texlogos texlogsieve
+    texlive-pkgassist texliveonfly
+    texloganalyser texlogfilter texlogos texlogsieve
     texmate texments texnegar
     texosquery texplate texpower texproposal texshade texsurgery
     textcase textcsc textdate textfit textglos textgreek textmerg textopo
