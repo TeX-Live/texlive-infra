@@ -32,7 +32,7 @@ my @TLP_working = qw(
     adjmulticol adfsymbols adjustbox adobemapping
     adrconv adtrees advdate advice
     ae aeguill aeskwadraat aesupp affilauthor afperpack afthesis
-    aguplus aiaa aichej aidisclose aiplans ajl akktex akletter akshar
+    aiaa aichej aidisclose aiplans ajl akktex akletter akshar
     albatross alchemist alegreya alertmessage alfaslabone
     alg algobox algolrevived
     algorithm2e algorithmicx algorithmlite algorithms algpseudocodex algxpar
@@ -178,7 +178,7 @@ my @TLP_working = qw(
     bxjaholiday bxjaprnind bxjatoucs bxpapersize bxpdfver bxeepic bxenclose
     bxjalipsum bxjscls bxnewfont bxorigcapt bxtexlogo bxwareki
     byo-twemojis byrne bytefield
-  c90 c-pascal cabin cachepic cahierprof
+  c90 c-pascal cabin cachepic cadcube cahierprof
     caladea calcage calcfrac calctab calculation calculator calculatoritems
     calendar-grid calligra calligra-type1 callout-itembox callouts callouts-box
     calrsfs cals calxxxx-yyyy
@@ -630,7 +630,7 @@ my @TLP_working = qw(
     makecell makecirc makecmds makecookbook
     makedtx makeglos makegobbler makelabels makeplot maker makerobust
     makeshape malagasy-numberwords mandi manfnt manfnt-font manuscript manyind
-    marathi marcellus margbib marginalia
+    marathi marcellus margazhi margbib marginalia
     marginfit marginfix marginnote maritime markdown marvosym
     matapli matc3 matc3mem match_parens matchedsplit
     math-into-latex-4 math-operator math-shorthandz
