@@ -163,7 +163,8 @@ my @TLP_working = qw(
     blochsphere block blockdraw_mp blopentype bloques blowup blox
     bmstu bmstu-iu8 bnumexpr bodegraph bodeplot bohr boisik bold-extra
     boites boldtensors bondgraph bondgraphs bonum-otf book-of-common-prayer
-    bookbangla bookcover bookdb bookest bookhands booklet bookman bookmark
+    bookaspro bookbangla bookcover bookdb bookest
+    bookhands booklet bookman bookmark
     bookshelf booktabs booktabs-de booktabs-fr booktabstabular
     boolalg boolexpr boondox bootstrapicons bophook
     borceux bosisio boustrophedon
@@ -530,7 +531,7 @@ my @TLP_working = qw(
     keyval2e keyvaltable kfupm-math-exam khatalmaqala kinematikz kix kixfont
     kkluaverb kkran kksymbols knitting knittingpattern knowledge
     knuth-errata knuth-hint knuth-lib knuth-local knuth-pdf
-    koma-moderncvclassic koma-script koma-script-examples koma-script-sfs
+    kolam-tikz koma-moderncvclassic koma-script koma-script-examples koma-script-sfs
     komacv komacv-rg korigamik kotex-oblivoir kotex-plain kotex-utf kotex-utils
     kpfonts kpfonts-otf kpi-thesis ksfh_nat ksp-thesis
     ktbox ktv-texdata ku-template kurdishlipsum kurier
@@ -925,7 +926,8 @@ my @TLP_working = qw(
     staves starray
     stdclsdv stdpage stealcaps steinmetz
     stellenbosch stellenbosch-2 step stepgreek stex
-    stickstoo stix stix2-otf stix2-type1 stmaryrd stocksize storebox storecmd
+    stickstoo stickyflow stix stix2-otf stix2-type1
+    stmaryrd stocksize storebox storecmd
     strands stretchy stricttex string-diagrams stringenc stringstrings
     structmech struktex
     sttools stubs studenthandouts sty2dtx styledcmd styleitems
