@@ -529,7 +529,7 @@ my @TLP_working = qw(
     kblocks kbordermatrix kdgdocs kdpcover keisennote kerkis kerntest ketcindy
     keycommand keyfloat keyindex keyparse keyreader keystroke keytheorems
     keyval2e keyvaltable kfupm-math-exam khatalmaqala kinematikz kix kixfont
-    kkluaverb kkran kksymbols knitting knittingpattern knowledge
+    kkluaverb kkran kksymbols kleinbottle knitting knittingpattern knowledge
     knuth-errata knuth-hint knuth-lib knuth-local knuth-pdf
     kolam-tikz koma-moderncvclassic koma-script koma-script-examples koma-script-sfs
     komacv komacv-rg korigamik kotex-oblivoir kotex-plain kotex-utf kotex-utils
