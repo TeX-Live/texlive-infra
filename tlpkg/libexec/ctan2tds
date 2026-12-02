@@ -1624,7 +1624,6 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'verdana',     "die 'skipping, support for nonfree font'",
  'vertex',      "die 'skipping, noinfo license, aer.sty clash, ancient'",
  'vhistory',    "&MAKEflatten",
- 'vicentino',   "die 'skipping, nonfree license'",
  'view_print_ps_pdf', "die 'skipping, three-char cmd name for ruby script?'",
  'viiptar',     "die 'skipping, 1998, await request'",
  'visualFAQ',	"die 'skipping, use visualfaq'",
@@ -2107,6 +2106,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'utbmciad-report'	=> '&POST_onelevel',
  'vectorlogos'		=> '&POST_onelevel',
  'velthuis'		=> '&POSTvelthuis',
+ 'vicentino'		=> '&POSTvicentino',
  'vscodeicons'		=> '&POST_onelevel',
  'webquiz'		=> '&POST_deref_symlink',
  'whatsnote'		=> '&POST_onelevel',
@@ -3942,6 +3942,7 @@ $standardmf='[0-9]\.mf';
  'romandeadf'    => 'arkandis',
  'sourcesanspro' => 'adobe',
  'venturisadf'   => 'arkandis',
+ 'vicentino'	 => 'kraml',
 );
 $standardfoundry='public';
 
@@ -8734,6 +8735,20 @@ sub POSTvelthuis {
   &mv_with_mkdir ("$DEST/doc/generic/$package/devnag.1",
                   "$DEST/doc/generic/$package/devnag.man1.pdf",
                   => "$DEST/doc/man/man1");
+}
+
+sub POSTvicentino {
+  print "POST$package - install the various runtime files\n";
+  my $foundry = $specialfoundry{$package} || $standardfoundry;
+  #
+  &mv_with_mkdir ("kilfiger/vicent.sty", "kilfiger/ot1vc.fd",
+                  "$DEST/tex/latex/$package");
+  #
+  &mv_with_mkdir ("kraml/*.mf",
+                  "$DEST/fonts/source/$foundry/$package");
+  #
+  &mv_with_mkdir ("truetype/*.ttf",
+                  "$DEST/fonts/truetype/$foundry/$package");
 }
 
 sub POSTxetexpstricks {
