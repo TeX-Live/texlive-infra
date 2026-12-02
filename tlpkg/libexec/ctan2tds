@@ -432,6 +432,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'cpssp',       "die 'skipping, requires python'",
  'create-struktex',     "die 'sorry, investigate self-locating?'",
  'croatian',    "die 'skipping, nonfree (nomodify) license'",
+ 'crossrefware',"&MAKEnosymlinks",
  'crosstex',    "die 'sorry, investigate self-locating?'",
  'csbulletin',	"&MAKEflatten",
  'csfonts',     "die 'skipping, use cs'",
@@ -1721,6 +1722,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'cmextra'              => '&PREHOOK_cmextra',
  'concrete'             => '&PREHOOK_concrete',
  'context-handlecsv'	=> '&PREHOOK_context_handlecsv',
+ 'crossrefware'		=> '&PREHOOK_crossrefware',
  'ctan-o-mat'		=> '&PREHOOK_ctan_o_mat',
  'dynblocks'            => '&PREHOOK_flatten1',
  'easyfloats'		=> '&PREHOOK_flatten1',
@@ -5230,20 +5232,34 @@ sub doscripts {
         #
         # Scripts with multiple links.
         # xxqqq should merge with bin_links in
-        # Build/source/texk/texlive/linked_scripts/Makefile.am.
+        #   Build/source/texk/texlive/linked_scripts/Makefile.am
+        #   (or scripts-targets.lst).
+        # xxqqq should also automatically create/preserve .so man pages;
+        #   now, if not distributed that way (clxelatex etc.), must
+        #   create by hand and then call preserve_man_pages in posthook.
+        #   Must also run make so.rules>/tmp/sr in texmf-dist/doc/man,
+        #     then replace generated rules in man1/Makefile with /tmp/sr.
+        #     Check that only intended updates are made.
+        &SYSTEM ("ln -s $linkname $platdir/bibdoiadd")
+          if $linkname eq "addbibinfo"; # addbibinfo<-bibdoiadd
+        &SYSTEM ("ln -s $linkname $platdir/bibmradd")
+          if $linkname eq "addbibinfo";
+        &SYSTEM ("ln -s $linkname $platdir/bibzbladd")
+          if $linkname eq "addbibinfo";
+	#
         &SYSTEM ("ln -s $linkname $platdir/cllualatex")
-          if $linkname eq "cluttex"; # cluttex->cllualatex
+          if $linkname eq "cluttex"; # cluttex<-cllualatex
         &SYSTEM ("ln -s $linkname $platdir/clxelatex")
-          if $linkname eq "cluttex"; # cluttex->clxelatex
+          if $linkname eq "cluttex"; # cluttex<-clxelatex
         #
         &SYSTEM ("ln -s $linkname $platdir/ebb")
-          if $linkname eq "extractbb"; # ebb->extractbb
+          if $linkname eq "extractbb"; # ebb<-extractbb
         #
         &SYSTEM ("ln -s $linkname $platdir/r$linkname")
-          if $linkname =~ /^(pdfcrop|epstopdf)$/; # rpdfcrop ->pdfcrop, ...
+          if $linkname =~ /^(pdfcrop|epstopdf)$/; # rpdfcrop<-pdfcrop, ...
         #
         &SYSTEM ("ln -s $linkname $platdir/latexdef")
-          if $linkname eq "texdef"; # latexdef->texdef
+          if $linkname eq "texdef"; # latexdef<-texdef
 
       } else {
         # Windows.  If a shell script, usually skip, except for Java
@@ -5300,17 +5316,21 @@ sub doscripts {
 
         my $w32_wrapper = "$Master/bin/windows/" . $w32_wrapper_exe;
         #
-        # xx here too, should merge with bin_links in
+        # xxqqq here too, should merge with bin_links in
         # Build/source/texk/texlive/linked_scripts/Makefile.am,
         # or at least with above duplicated code.
         &SYSTEM ("$CP $w32_wrapper $platdir/$linkname.exe");
         &SYSTEM ("$CP $w32_wrapper $platdir/r$linkname.exe")
           if $linkname =~ /^(pdfcrop|epstopdf)/; # r{pdfcrop,epstopdf}.exe
         &SYSTEM ("$CP $w32_wrapper $platdir/latexdef.exe")
-          if $linkname eq "texdef"; # latexdef->texdef
+          if $linkname eq "texdef"; # latexdef<-texdef
         if ($linkname eq "cluttex") {
           &SYSTEM ("$CP $w32_wrapper $platdir/cllualatex.exe");
           &SYSTEM ("$CP $w32_wrapper $platdir/clxelatex.exe");
+        } elsif ($linkname eq "addbibinfo") {
+          &SYSTEM ("$CP $w32_wrapper $platdir/bibdoiadd.exe");
+          &SYSTEM ("$CP $w32_wrapper $platdir/bibmradd.exe");
+          &SYSTEM ("$CP $w32_wrapper $platdir/bibzbladd.exe");
         }
       }
     }
@@ -5742,8 +5762,11 @@ sub MAKEnosymlinks {
   &setup;
   &xchdir ("$DEST/doc/$whichdocformat/$package");
 
-  print "\t SPECIAL nosymlinks $package\n";
+  print "\t SPECIAL MAKEnosymlinks $package (after setup)\n";
   &SYSTEM ("find . -type l | xargs --no-run-if-empty $RM");
+
+  # May need to intervene at this point.
+  &run_prehook ($package);
 
   &buildfilelist;
   &donormal ("nosetup");
@@ -6844,6 +6867,11 @@ sub PREHOOK_concrete {
 sub PREHOOK_context_handlecsv {
   print "PREHOOK_$package - remove top level\n";
   &SYSTEM ("$MV handlecsv-context-suite/* .");
+}
+
+sub PREHOOK_crossrefware {
+  print "PREHOOK_$package - preserve_man_pages for *.1\n";
+  &preserve_man_pages ("bibdoiadd", "bibmradd", "bibzbladd"); # .so man pages
 }
 
 sub PREHOOK_ctan_o_mat {
