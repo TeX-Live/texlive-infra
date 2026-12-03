@@ -274,7 +274,7 @@ my @TLP_working = qw(
     css-colors cssyntax cstex csthm cstypo csvmerge csvsimple
     ctan-o-mat ctan_chk ctanbib ctanify ctanupload
     ctable ctablestack ctex ctex-faq
-    culmus cuprum cursolatex cuisine
+    cubedraw culmus cuprum cursolatex cuisine
     currency currfile curriculum-vitae currvita curve curve2e curves
     custom-bib customdice customenvs cutwin cv cv4tw cvss cweb-latex
     cyber cybercic cyklop cyrillic cyrillic-modern cyrplain
@@ -617,10 +617,10 @@ my @TLP_working = qw(
     luaoptions luaotfload
     luapackageloader luaplot luaprogtable luapstricks
     luaquotes luarandom
-    luaset luasseq luatagging
+    luaset luasseq luataggin
     luatbls luatex85 luatexbase luatexja luatexko luatextra
     luatex-cn luatex-type-definitions luatikz
-    luatodonotes luatruthtable luavlna luaxml
+    luatodonotes luatruthtable luatufte luavlna luaxml
     lucidcv lucide-admonitions lucide-icons luciole lutabulartools
     luwa-ul luwiantype lwarp lxfonts lxgw-fonts ly1 lydtype lyluatex
   macrolist macros2e macroswap mafr
