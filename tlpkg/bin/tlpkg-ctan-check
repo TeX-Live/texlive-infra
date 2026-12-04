@@ -643,7 +643,7 @@ my @TLP_working = qw(
     matrix-skeleton matrixdiagrams mattens mayanumber maybemath maze
     mcaption mceinleger mcexam mcf2graph mcite mciteplus mcmthesis
     mdframed mdputu mdsymbol mdwtools
-    measurebox mecaso media4svg media9 medmath medstarbeamer
+    measurebox mecaso media4svg media9 media9nf medmath medstarbeamer
     meetingmins membranecomputing memdesign
     memoir memoirchapterstyles memoize memoize-ext
     memory memorygraphs mendex-doc mentis
