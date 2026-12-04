@@ -3419,7 +3419,7 @@ $standardsource = '(\.(bat|c|drv|[dem]tx|fea|fdd|ins|mk|sfd|dbj|mbs)'
  'sqltex',		'.',
  'stex',		'NULL',			# handled in post fn
  'tds',			'NULL',			# doc pkg
- 'tenkana',		'^c$|src|Cargo.toml|build.*|.*\.sh$|rustfmt|tests',
+ 'tenkana',		'^c$|src|Cargo.*|build.*|.*\.sh$|rustfmt|tests',
  'tex-vpat',		'NULL',
  'texaccents',		'\.inc',
  'texchanges',		'NULL',
@@ -4419,7 +4419,6 @@ $standardclean = '(\.head|\.tmp|\.dvi|\.log|\.out|\.aux|\.toc|\.lof|\.lot'
  'suftesi'      => 'example/MaterialeInizialeFinale/.DS_Store',
  'swfigure'	=> $standardclean . '|#README.txt#',
  'tds'		=> 'NULL',                              # preserve .dvi
- 'tenkana'	=> 'Cargo.lock',
  'tlc2'         => 'NULL',                              # doc package
  'tufte-latex'  => $standardclean . '|.tds.zip$',
  'ulthese'  	=> $standardclean . '|.zip$',		# ulthese-gabarits.zip
