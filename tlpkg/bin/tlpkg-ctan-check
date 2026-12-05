@@ -1013,7 +1013,7 @@ my @TLP_working = qw(
     totalcount totcount totpages
     tpic2pdftex tpslifonts tqft
     tracklang traffic-light-protocol trainmap
-    trajan tram tramlines transition-metals
+    trajan tram tramlines transcript transition-metals
     translation-array-fr
     translation-arsclassica-de translation-biblatex-de translation-chemsym-de
     translation-dcolumn-fr
