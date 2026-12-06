@@ -617,7 +617,7 @@ my @TLP_working = qw(
     luaoptions luaotfload
     luapackageloader luaplot luaprogtable luapstricks
     luaquotes luarandom
-    luaset luasseq luataggin
+    luaset luasseq luatagging
     luatbls luatex85 luatexbase luatexja luatexko luatextra
     luatex-cn luatex-type-definitions luatikz
     luatodonotes luatruthtable luatufte luavlna luaxml
@@ -1411,6 +1411,10 @@ sub do_tlp {
 
     # README.md not in sync with dtx.
     next if $basefile eq "README.md" && $file =~ m,/uni-titlepage/,;
+
+    # Man pages are symlinks in upstream, which we replace with .so
+    # because of Windows.
+    next if $basefile =~ /^bib.*add.1/ && $tlpn eq "crossrefware";
 
     my $tl_file = "$Master/$file";
     if (! -e $tl_file) {
