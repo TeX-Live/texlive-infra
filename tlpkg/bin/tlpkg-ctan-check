@@ -504,7 +504,7 @@ my @TLP_working = qw(
     inlinebib inlinedef inlinegraphicx inlinelabel innerscript
     inputenx inputnormalization inputtrc
     inriafonts insbox inspirehep install-latex-guide-zh-cn installfont
-    intcalc integramme inter interactiveworkbook
+    instituto-federal-logomaker intcalc integramme inter interactiveworkbook
     interchar interfaces interlinear interpreter interval intexgral intopdf
     intro-scientific
     inversepath invoice invoice-class invoice2
