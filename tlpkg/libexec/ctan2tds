@@ -2315,6 +2315,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'beamer-rl',	'\.dict|' . $standardtex,
  'beamer2thesis','\.jpg|' . $standardtex,
  'beamertheme-bilkent-econ',	'.*logo.*png|' . $standardtex,
+ 'beamertheme-cityscape',	'cityscape.*jpg|' . $standardtex,
  'beamertheme-csh',	'.*logo.*pdf|' . $standardtex,
  'beamertheme-npbt',		'images|' . $standardtex,
  'beamertheme-spectrum',	'\.jpg|' . $standardtex,
@@ -4522,11 +4523,11 @@ for (@ARGV) { # we don't actually support multiple packages in one run
   my $COOKED_PKG = "$COOKED_TOP/$package";  # output directory
 
   if ($specialscripts_bin{$package}
-      # special POSTcases:
-      || $package =~ /^(biber|context|hyph-utf8|mptopdf|musixtnt)$/) {
+      # For these packages, we distribute pre-made binaries (not scripts).
+      || $package =~ /^(biber|context|hyph-utf8|mptopdf|musixtnt|tenkana)$/) {
     $BUILDDEST = "$COOKED_PKG/Build/source";
     $TOPDEST = "$COOKED_PKG/Master";
-    print "\t (main) have bin, so using BUILDDEST=$BUILDDEST\n";
+    print "\t (main) have bin, so BUILDDEST=$BUILDDEST and TOPDEST=$TOPDEST\n";
   } else {
     $BUILDDEST = "no-builddest-should-be-needed";
     $TOPDEST = $COOKED_PKG;         # that is, Master

@@ -105,6 +105,7 @@ my @TLP_working = qw(
     beamercolortheme-chalkboard beamercolorthemeowl
     beamerdarkthemes beamerposter
     beamersubframe beamerswitch beamertheme-arguelles beamertheme-bilkent-econ
+    beamertheme-cityscape
     beamertheme-cleaneasy beamertheme-csh beamertheme-cuerna
     beamertheme-detlevcm beamertheme-durham
     beamertheme-epyt beamertheme-focus beamertheme-geode beamertheme-gotham
