@@ -4523,7 +4523,7 @@ for (@ARGV) { # we don't actually support multiple packages in one run
   my $COOKED_PKG = "$COOKED_TOP/$package";  # output directory
 
   if ($specialscripts_bin{$package}
-      # For these packages, we distribute pre-made binaries (not scripts).
+      # For these packages, we distribute pre-made binaries via POST routines.
       || $package =~ /^(biber|context|hyph-utf8|mptopdf|musixtnt|tenkana)$/) {
     $BUILDDEST = "$COOKED_PKG/Build/source";
     $TOPDEST = "$COOKED_PKG/Master";
