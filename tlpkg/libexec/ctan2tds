@@ -4055,6 +4055,19 @@ $standardttf = '\.ttf|\.TTC';
 );
 
 
+# For these packages, we distribute pre-made binaries via POST routines,
+# instead of building them ourselves in the Build tree.
+# Each is different in its own way.
+%specialbinaries = (
+  "biber"	=> 1,
+  "context"	=> 1,
+  "hyph-utf8"	=> 1,
+  "mptopdf"	=> 1,
+  "musixtnt"	=> 1,
+  "tenkana"	=> 1,
+);
+
+
 # scripts to install under texmf*/.../scripts, but no bindir links.
 %specialscripts_nobin = (
  'albatross'		=> '\.jar$',
@@ -4522,9 +4535,7 @@ for (@ARGV) { # we don't actually support multiple packages in one run
   $package = pop (@x);
   my $COOKED_PKG = "$COOKED_TOP/$package";  # output directory
 
-  if ($specialscripts_bin{$package}
-      # For these packages, we distribute pre-made binaries via POST routines.
-      || $package =~ /^(biber|context|hyph-utf8|mptopdf|musixtnt|tenkana)$/) {
+  if ($specialscripts_bin{$package} || $specialbinaries{$package}) {
     $BUILDDEST = "$COOKED_PKG/Build/source";
     $TOPDEST = "$COOKED_PKG/Master";
     print "\t (main) have bin, so BUILDDEST=$BUILDDEST and TOPDEST=$TOPDEST\n";
