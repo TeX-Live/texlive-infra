@@ -2105,6 +2105,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'upmendex'		=> '&POSTupmendex',
  'utbmciad-report'	=> '&POST_onelevel',
  'vectorlogos'		=> '&POST_onelevel',
+ 'vazirmatn'		=> '&POSTvazirmatn',
  'velthuis'		=> '&POSTvelthuis',
  'vicentino'		=> '&POSTvicentino',
  'vscodeicons'		=> '&POST_onelevel',
@@ -8732,6 +8733,13 @@ sub POSTupmendex {
   &mv_with_mkdir ("man/*" => $mandir);
   #
   &SYSTEM ("$MV doc/* .");
+}
+
+sub POSTvazirmatn {
+  print "POST$package - install the truetype fonts\n";
+  my $foundry = $specialfoundry{$package} || $standardfoundry;
+  &mv_with_mkdir ("truetype/*.ttf",
+                  "$DEST/fonts/truetype/$foundry/$package");
 }
 
 sub POSTvelthuis {

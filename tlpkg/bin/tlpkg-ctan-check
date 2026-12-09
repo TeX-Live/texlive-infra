@@ -1062,7 +1062,7 @@ my @TLP_working = qw(
     utf8add utf8mex utfsym uvaletter uvlhighlight
     uwa-colours uwa-letterhead uwa-pcf uwa-pif uwmslide uwthesis
   vak vancouver vardadieniai variablelm variations varindex varisize
-    varsfromjobname varwidth vaucanson-g vcell vdmlisting
+    varsfromjobname varwidth vaucanson-g vazirmatn vcell vdmlisting
     vectorlogos velthuis venn venndiagram venturisadf
     verbasef verbatimbox verbatimcopy verbdef
     verbments verifica verifiche verifycommand verse
