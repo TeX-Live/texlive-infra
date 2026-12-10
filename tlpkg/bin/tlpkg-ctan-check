@@ -618,7 +618,7 @@ my @TLP_working = qw(
     luaoptions luaotfload
     luapackageloader luaplot luaprogtable luapstricks
     luaquotes luarandom
-    luaset luasseq luastats luatagging
+    luaset luasinhala luasseq luastats luatagging
     luatbls luatex85 luatexbase luatexja luatexko luatextra
     luatex-cn luatex-type-definitions luatikz
     luatodonotes luatruthtable luatufte luavlna luaxml
