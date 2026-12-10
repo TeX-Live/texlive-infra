@@ -636,7 +636,7 @@ my @TLP_working = qw(
     matapli matc3 matc3mem match_parens matchedsplit
     math-into-latex-4 math-operator math-shorthandz
     mathabx mathabx-type1 mathador mathaidisclose mathalpha mathastext
-    mathbb-one mathcommand mathcomp mathdesign mathdots mathexam
+    mathbb-one mathcommand mathcomp mathdesign mathdots mathdraw mathexam
     mathfam256 mathfixs mathfont mathformule mathgreeks
     mathlig mathpartir mathpazo mathpunctspace
     mathsemantics mathspec mathtools matlab-prettifier
@@ -1084,7 +1084,7 @@ my @TLP_working = qw(
     xcolor xcolor-material xcolor-solarized
     xcomment xcookybooky xcpdftips xdoc xduthesis xdvipsk-support xduts
     xebaposter xechangebar xecjk xecolor xecyr xecyrmongolian xeindex xellipsis
-    xepersian xepersian-hm xesearch xespotcolor
+    xepersian xepersian-hm xeroemoji xesearch xespotcolor
     xetex-devanagari xetex-itrans xetex-pstricks xetex-tibetan
     xetexfontinfo xetexko
     xetexref xevlna xfakebold xfor xfrac xgreek xhfill
