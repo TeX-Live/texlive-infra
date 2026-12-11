@@ -691,7 +691,7 @@ my @TLP_working = qw(
     mycv mylatex mylatexformat mynsfc mystyletau
   na-box na-cover na-fancyborders na-list na-position
     na-tikzornament na-urmborder nag naive-ebnf
-    nameauth namedef namedtensor nameref namespc
+    nameauth namedoverlays namedef namedtensor nameref namespc
     nanicolle nanumtype1 nar
     natbib natded nath nature
     navigator navydocs
@@ -753,7 +753,8 @@ my @TLP_working = qw(
     pdfmanagement pdfmarginpar pdfmathaccents pdfmsym pdfoverlay
     pdfpagediff pdfpages pdfpc pdfpc-movie pdfprivacy pdfrender pdfreview
     pdfscreen pdfslide pdfsync
-    pdftex-quiet pdftexcmds pdftoolbox pdftricks pdftricks2 pdfx pdfxup
+    pdftex-quiet pdftexcmds pdftoolbox pdftricks pdftricks2
+    pdfua-letter pdfx pdfxup
     pecha pedigree-perl pegmatch
     penlight penlightplus pennstander-otf perception perfectcut perltex
     permute persian-bib persian-calendar
@@ -780,7 +781,7 @@ my @TLP_working = qw(
     play playcards playfair plex plex-otf plimsoll plipsum
     plnfss plstmary plweb pm-isomath
     pmboxdraw pmdraw pmgraph pmhanguljamo pmx pmxchords pnas2009
-    poemscol poetry poetrytex poiretone polexpr polski poltawski
+    podium poemscol poetry poetrytex poiretone polexpr polski poltawski
     polyglossia polyhedra polynom polynomial polyomino
     polytable poormanlog postcards poster-mac postit postnotes
     powerdot powerdot-fuberlin powerdot-tuliplab
@@ -863,7 +864,8 @@ my @TLP_working = qw(
     robotarm robotkarol roboto
     robust-externalize robustcommand robustindex rojud
     romanbar romanbarpagenumber romandeadf romanneg romannum
-    rorlink rosario rotfloat rotpages rouequestions roundbox roundrect
+    rorlink rosario rosmaryn-esoteric
+    rotfloat rotpages rouequestions roundbox roundrect
     rpgicons rrgtrees rsc rsfs rsfso
     rterface rtkinenc rtklage
     rub-kunstgeschichte rubik ruhyphen ruler rulerbox rulercompass

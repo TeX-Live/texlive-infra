@@ -1375,6 +1375,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'romande',	 "die 'skipping, use romandeadf'",
  'romandeadf',	"&MAKEflatten",
  'rosario',     "&MAKEflatten",
+ 'rosmaryn-esoteric',	"&MAKEflatten",
  'rotating',	"die 'skipping, now part of (core latex) graphics'",
  'rpg-module',	"die 'skipping, basic-stats name'",
  'rsfs',        "&MAKEflatten",
