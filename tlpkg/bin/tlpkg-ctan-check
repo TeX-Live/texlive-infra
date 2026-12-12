@@ -236,7 +236,7 @@ my @TLP_working = qw(
     colortbl colorwav colorweb colourchange
     combelow combgames-symbols combgames-tikz
     combine combinedgraphics combofont
-    comfortaa comicneue
+    comfortaa comicdesign comicneue
     comma commado commalists-tools commath commedit comment comment2tex
     commonunicode commutative-diagrams
     compactbib compare competences
