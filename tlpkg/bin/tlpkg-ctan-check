@@ -368,7 +368,7 @@ my @TLP_working = qw(
     expose-expl3-dunkerque-2019 expressg
     exsheets exsol extarrows exteps
     extpfeil extract extractbb extsizes ezedits
-  facsimile factura facture facture-belge-simple-sans-tva fadingimage
+  facsimile factpin factura facture facture-belge-simple-sans-tva fadingimage
     fail-fast faktor familytree
     fancybox fancyhandout fancyhdr fancyhdr-it fancylabel
     fancymag fancynum fancypar
@@ -514,7 +514,7 @@ my @TLP_working = qw(
     iso10303 isodate isodoc isomath isonums isopt isorot isosigns isotope
     isphysicalmath issuulinks istgame itnumpar
     iwona iwonamath
-  jablantile jacow jamtimes japanese-mathformulas japanese-otf
+  jablantile jacellmid jacow jamtimes japanese-mathformulas japanese-otf
     jbact jetbrainsmono-otf jeuxcartes jfmutil jieeetran jiffy jigsaw
     jknapltx jkmath jlabels jlreq jlreq-deluxe
     jmb jmlr jmsdelim jneurosci jnuexam
@@ -1056,7 +1056,8 @@ my @TLP_working = qw(
     universa universalis univie-ling unizgklasa
     unravel unswcover
     uol-physics-report uothesis uowthesis uowthesistitlepage
-    upca updatemarks uplatex upmethodology uppunctlm upquote uprightsubs
+    upca updatemarks uplatex upmethodology uppunctlm upquote
+    uprightpi uprightsubs
     uptex-base uptex-fonts upzhkinsoku
     uri url urlbst urcls urwchancal
     usebib useclass user-persona ushort uspace uspatent
