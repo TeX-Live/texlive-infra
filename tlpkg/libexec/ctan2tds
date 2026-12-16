@@ -1977,6 +1977,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'mptopdf'		=> '&POSTmptopdf',
  'musixtex'		=> '&POSTmusixtex',
  'musixtnt'		=> '&POSTmusixtnt',
+ 'natded'		=> '&POST_onelevel',
  'neoschool'		=> '&POST_onelevel',
  'niceframe'		=> '&POST_rmsymlink',
  'nodepthtext'		=> '&POST_onelevel',
