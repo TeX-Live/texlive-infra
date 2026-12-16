@@ -2633,6 +2633,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'mlawriter',	'mlawriter.tex',
  'mnhyphn',	'mnhyphn.tex',
  'moderncv',	'moderncv.*\.tex|' . $standardtex,
+ 'modroman',	'modroman(?!doctools).*\.sty',
  'monaspace-otf','\.(fontspec|sty)$',	# not .py
  'montex',      '(mlsgalig|mlstrans|mnhyphex)\.tex|' . $standardtex,
  'mpman-ru',    'NULL',         	# doc package
@@ -3790,6 +3791,7 @@ $standardinsrunner = "latex -8bit";
  'istgame'              => 'NULL',      # doc
  'labyrinth'            => 'NULL',      # doc
  'luaintro'             => 'NULL',      # doc
+ 'lua-otf-translit'     => 'NULL',      # doc
  'minitoc'		=> 'NULL',      # doc
  'mpman-ru'             => 'NULL',      # doc
  'musuos'               => 'NULL',      # gind.ist conflict
