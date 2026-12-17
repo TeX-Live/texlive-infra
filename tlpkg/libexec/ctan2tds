@@ -472,7 +472,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'devanagari',  "die 'skipping, use velthuis'",
  'devanagari-omega', "die 'skipping, author unknown, license unknown'",
  'devanagr',    "&MAKEdevanagr",
- 'devicon',	'die 'skipping, licensing unclear'",
+ 'devicon',	"die 'skipping, licensing unclear'",
  'devnag',	"die 'skipping, use velthuis'",
  'dfgproposal', "die 'skipping, replaced by proposal'",
  'diagmac',     "die 'skipping, for latex 2.09 and we have diagmac2'",
@@ -2925,6 +2925,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'yquant',	'\.sty|yquant-.*[^c]\.tex', # not yquant-doc.{tex,pdf}
  'zeckendorf',	'\.sty|zeckendorf(core)?\.tex',
  'zefonts',     '\.sty|\.fd',
+ 'zhmetrics-uptex',	$standardtex_base, # not .lua
  'zztex',	'\.tex',
 );
 
@@ -3746,6 +3747,7 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'svg'		=> 'etex',
  'svn-multi'    => 'latex',  # interaction for .pl
  'swfigure'	=> 'etex',
+ 'tablefootnote'=> 'etex',
  'tabular2'	=> 'pdflatex-preserve-pdf --engine xelatex',
  'tabularht'	=> 'etex',
  'teubner'      => 'latex',  # interaction

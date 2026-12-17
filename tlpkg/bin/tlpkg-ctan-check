@@ -451,7 +451,7 @@ my @TLP_working = qw(
     grafcet grant
     graph35 graphbox graphicnovel graphics
     graphics-cfg graphics-def graphics-pln
-    graphicx-psmin graphicscache graphicxbox graphicxpsd
+    graphicx-psmin graphicscache graphicxbox graphicxpdf graphicxpsd
     graph-theory-symbol graphpaper graphviz gratzer-color-scheme grayhints
     greek-fontenc greek-inputenc
     greekdates greektex greektonoi greenpoint gregoriotex
