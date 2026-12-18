@@ -2007,6 +2007,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'physics2'		=> '&POST_onelevel',
  'pict2e'		=> '&POSTpict2e',
  'pictochrono'		=> '&POST_onelevel',
+ 'piuma'		=> '&POST_onelevel',
  'pixelarttikz'		=> '&POST_onelevel',
  'pkfix-helper'		=> '&POSTpkfix_helper',
  'platex'		=> '&POST_preserve_man',

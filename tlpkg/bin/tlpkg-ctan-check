@@ -563,7 +563,8 @@ my @TLP_working = qw(
     latexgit latexindent
     latexmk latexmp latexpand
     latino-sine-flexione lato layaureo layouts lazylist
-    lc-visualizer lccaps lcd lcg lcyw leading leadsheets leaflet leanify
+    lc-visualizer lccaps lcd lcg lcyw
+    leading leadsheets leaflet leanify leanref
     lebhart lecturenotes lecturer lectures lectureslides
     ledmac leftidx leftindex leipzig lengthconvert leporello
     lete-sans-math letgut letltxmacro
@@ -772,7 +773,7 @@ my @TLP_working = qw(
     physconst physics physics2 physics3 physics-patch physketch physunits
     piano picinpar pict2e
     pictex pictex2 pictexsum pictochrono picture piechartmp piff pigpen
-    pinlabel pinoutikz pitex piton pittetd pixelart pixelarttikz
+    pinlabel pinoutikz pitex piton pittetd piuma pixelart pixelarttikz
     pkfix pkfix-helper pkginfograb pkgloader pkgmeta pkuthss
     pl placeat placeins placeins-plain
     plain-doc plain-grid plain-widow plainpkg plainyr
