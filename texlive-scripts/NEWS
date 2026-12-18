@@ -1,6 +1,13 @@
 (This file public domain.  Originally written by Norbert Preining and
 Karl Berry, 2010.)
 
+<p><b>tlmgr 81627 (released 18dec26):</b>
+<li>find Catalogue data in texlive-catalogue-only.tlpdb; now omitted
+from texlive.tlpdb.
+
+<p><b>tlmgr 81354 (released 29nov26):</b>
+<li>message wording.
+
 <p><b>tlmgr 80658 (released 17oct26):</b>
 <li>parallelize fmtutil calls from tlmgr.
 

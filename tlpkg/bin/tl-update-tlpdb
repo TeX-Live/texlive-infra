@@ -6,6 +6,8 @@
 # 
 # Convert a TL tree and *.tlpsrc files into a (possibly updated) texlive.tlpdb.
 
+my $vc_id = '$Id$';
+
 BEGIN {
   chomp($mydir = `dirname $0`);
   unshift(@INC, "$mydir/..");
@@ -42,9 +44,8 @@ my $opt_output;
 my $opt_save_anyway = 0;
 my $opt_tlpsrc_from_cmdline = 0;
 my $opt_w32warning;
-my $help = 0;
-my $longdesc_line_len = 63; # must match $multilineformat in TLPOBJ.pm;
-                    # see equal_longdesc below
+my $opt_version = 0;
+my $opt_help = 0;
 
 TeXLive::TLUtils::process_logging_options();
 GetOptions(
@@ -66,8 +67,9 @@ GetOptions(
     "save-anyway!"               => \$opt_save_anyway,
     "tlpsrc-from-cmdline"        => \$opt_tlpsrc_from_cmdline,
     "w32-pattern-warning!"       => \$opt_w32warning,
-    "help|?" => \$help) or pod2usage(1);
-pod2usage(-exitstatus => 0, -verbose => 2) if $help;
+    "help|?" => \$opt_help) or pod2usage(1);
+pod2usage(-exitstatus => 0, -verbose => 2) if $opt_help;
+if ($opt_version) { print "$vc_id\n"; exit 0; } 
 
 my $prg = TeXLive::TLUtils::basename($0);
 
@@ -125,7 +127,8 @@ sub main {
     tlwarn("$prg: reusing Catalogue data, since source is not readable: "
            . "$opt_catalogue\n");
     if ($opt_catalogue_compare) {
-      tlwarn("$prg: unsetting --catalogue-compare since no Catalogue\n");
+      tlwarn ("$prg: unsetting --catalogue-compare since no Catalogue;"
+              . "was: $opt_catalogue_compare\n");
       $opt_catalogue_compare = "";
     }
   }
@@ -394,7 +397,8 @@ sub create_tlpdb {
   if (@ARGV) {
     # if we have cmd line arguments act as if --tlpsrc-from-cmdline was given.
     if (!$opt_tlpsrc_from_cmdline) {
-      debug("$prg: generating tlpdb in /tmp/tlut from tlpsrc args\n");
+      debug("$prg: generating tlpdb ", $opt_output ? "in $opt_output" : "",
+            "from tlpsrc args\n");
       ddebug("$prg: @ARGV\n");
       $opt_tlpsrc_from_cmdline = 1;
     }
@@ -429,6 +433,7 @@ sub create_tlpdb {
     $tlsrc->from_file($f);
     my $tlp = $tlsrc->make_tlpobj($tltree, $opt_master);
 
+    # a file foo.tlpsrc must correspond to a (TL) package foo.
     (my $base_f = $f) =~ s/\.tlpsrc$//;
     $base_f = TeXLive::TLUtils::basename($base_f);
     tlwarn("$prg: package name `$tlp->{name}' does not match "
@@ -562,9 +567,6 @@ sub tlpdb_catalogue_compare {
     if ! defined $cmp_tlpdb;  
   debug ("$prg: got comparison tlpdb from: $cmp_tlpdb_str\n");
 
-  # See explanation at the subroutine.
-  &sort_catalogue_topics ($cmp_tlpdb);
-
   for my $p ($master_tlpdb->list_packages()) {
     my $tlpA = $master_tlpdb->get_package($p);
     my $tlpB = $cmp_tlpdb->get_package($p);
@@ -586,9 +588,20 @@ sub tlpdb_catalogue_compare {
   return %ret;
 }
 
-# Return true if TLPOBJ arguments TLPA and TLPB have the same
-# Catalogue-related data. Includes short and long descriptions,
-# catalogue-* keys (cataloguedata), and tags of docfiles (docfiledata).
+# Return true if TLPOBJ arguments TLPA and TLPB have the same tags
+# (details= and language=) of docfiles (docfiledata). No other Catalogue
+# information is compared.
+# 
+# As of December 2026, all the other Catalogue data, namely the shortdesc,
+# longdesc, and catalogue-* fields, is now in a separate file
+# texlive-catalogue-only.tlpdb, to avoid unnecessary mass updates when
+# Catalogue data changes. The exception for the docfiledata is explained
+# in tl-dump-catalogue-as-tlpdb. (The separate catalogue-only.tlpdb was
+# created starting in July 2026, but the Catalogue data was not removed
+# from the main tlpdb until December 2026.)
+# 
+# For the previous comparison routine, which checked all the Catalogue
+# information, see ./archive/tl-update-tlpdb.
 # 
 sub tlpobj_catalogue_equal {
   my ($tlpA,$tlpB) = @_;
@@ -597,33 +610,11 @@ sub tlpobj_catalogue_equal {
   my $pkg = $tlpA->name; # just for debugging output
   ddebug("$pkg: comparing catalogue info:\n");
   
-  # The shortdesc and longdesc usually come from the Catalogue,
-  # but sometimes are in the tlpsrc.
-  if (&suredef($tlpA->shortdesc) ne &suredef($tlpB->shortdesc)) {
-    # Maybe someday combine this silly code to avoid redundancy,
-    # and show strings (hashes) for all.
-    debug("$pkg:  shortdesc now: ", &suredef($tlpA->shortdesc), "\n",
-          " " x length($pkg),
-            "    vs. compare db: ", &suredef($tlpB->shortdesc), "\n");
-    
-  } elsif (! &equal_longdesc (&suredef($tlpA->longdesc),
-                              &suredef($tlpB->longdesc), $pkg)) {
-    debug ("$pkg: longdesc changed\n");
-
-  } elsif (&suredef($tlpA->catalogue) ne &suredef($tlpB->catalogue)) {
-    debug("$pkg: catalogue value changed (", &suredef($tlpA->catalogue),
-          " -> ", &suredef($tlpB->catalogue), ")\n");
-
-  } elsif (! &equal_hashes($tlpA->cataloguedata, $tlpB->cataloguedata)) {
-    debug("$pkg: ", debug_hash_str("cataloguedata now", $tlpA->cataloguedata),
-      " " x (length($pkg) + 7),
-                    debug_hash_str("vs. compare db", $tlpB->cataloguedata));
-
-  } elsif (! &equal_hashes($tlpA->docfiledata, $tlpB->docfiledata)) {
+  if (! &equal_hashes($tlpA->docfiledata, $tlpB->docfiledata)) {
     debug("$pkg: docfiledata changed\n");
   
   } else {
-    $ret = 1; # seems there were no Catalogue changes.
+    $ret = 1; # no Catalogue changes requiring main tlpdb updates.
   }
   
   return $ret;
@@ -658,7 +649,7 @@ sub equal_hashes {
     return 0;
   }
 
-  # if they have no keys, they are the same (we won't go through the loop).
+  # if they have no keys, they are the same (we won't go through the loops).
   my $ret = (keys %$h1 == 0);
   #
   for my $k (keys %$h1) {
@@ -709,89 +700,6 @@ sub is_hash_ref {
   return defined $h && ref $h && $h =~ /HASH/;
 }
 
-# Comparing the longdesc field requires a special case for long words:
-# inserting a space at the same point at which TLPOBJ::writeout does,
-# via its $multilineformat.
-# 
-# That is, DESC1 comes from TeXCatalogue.pm and will not have long words
-# broken. DESC2 comes from a tlpdb and so long words will be broken.
-# So if we don't insert the space, they won't (ever) be equal. Some
-# example packages: biblatex-swiss-legal, tuple, ut-thesis, plenty more.
-# The svn logs show that this bug went unfixed for a long time, and
-# these packages were updated every time we did the catalogue comparison.
-# A sad story.
-# 
-# In short: if any words in DESC1 are >$longdesc_line_len, add a space at that
-# point. Return DESC1 eq DESC2. The PKG argument is just to include in
-# debugging output.
-# 
-# $longdesc_line_len is defined at the top as a global; it has to match the
-# $multilineformat defined in TLPOBJ.pm.
-# 
-sub equal_longdesc {
-  my ($desc1,$desc2,$pkg) = @_;
-  my $d1 = "";
-  for my $word (split (" ", $desc1)) {
-    if (length ($word) > 2 * $longdesc_line_len) {
-      warn "$pkg: do not how to handle such a longdesc word: $word";
-      # well, we could handle it, but let's not bother until it comes up.
-    }
-    if (length ($word) > $longdesc_line_len) {
-      $d1 .= substr ($word, 0, $longdesc_line_len) . " ";
-      $d1 .= substr ($word, $longdesc_line_len);
-    } else {
-      $d1 .= $word;
-    }
-    $d1 .= " ";
-  }
-  chop ($d1); # remove the final space we just added
-  my $ret = $d1 eq $desc2;
-
-  if (! $ret) {
-    &debug("$pkg: longdesc now: $d1\n");
-    &debug(" " x length($pkg),
-                " from original: $desc1\n") if ($d1 ne $desc1);
-    &debug(" " x length($pkg),
-                " != compare db: $desc2\n");
-  }
-  return $ret;
-}
-
-
-# Sort the Catalogue topics alphabetically of each package in TLPDB.
-# Changes are made in place within TLPDB.
-# 
-# In June 2026, we started sorting the Catalogue topics on input, in
-# TeXCatalogue::initialize, so the tlpdb values would be stable.
-# 
-# So, the Master tlpdb (which is updated from scratch every day) has
-# sorted topics, while the comparison (tlnet) tlpdb does not.
-# 
-# We don't want to force an update of every affected package just for
-# this no-op change. So: sort the tlnet topics so they will compare equal.
-# 
-# To avoid the unnecessary updates, this sorting of the tlnet topics
-# needs to be kept in place forever, or until we have a reason to
-# regenerate every package from scratch.
-#
-sub sort_catalogue_topics {
-  my ($tlpdb) = @_;
-  for my $pkgname ($tlpdb->list_packages()) {
-    my $p = $tlpdb->get_package($pkgname);
-
-    my $catdata = $p->cataloguedata;
-    #&debug_hash ("catdata $p->name", $catdata);
-    next if ! defined $catdata;
-    next if ! &is_hash_ref ($catdata);
-    
-    my $topics = $catdata->{"topics"};
-    next if ! defined $topics;
-    
-    my @topics = split (" ", $topics);
-    my @s_topics = sort @topics;
-    $p->cataloguedata->{'topics'} = "@s_topics";
-  }
-}
 
 sub finish {
   my ($tlpdb,$pkgcount) = @_;
@@ -804,14 +712,16 @@ sub finish {
   
   if ($opt_output) {
     if (open(OUT, ">$opt_output")) {
-      $tlpdb->writeout(\*OUT);
+      # this "nocat" control string is what causes writeout to omit
+      # outputting the catalogue fields.
+      $tlpdb->writeout(\*OUT, "nocat");
       info("$prg: output $pkgcount packages to $opt_output.\n");
     } else {
       tldie("$prg: open(>$opt_output) failed: $!");
     }
   } else {
     $tlpdb->save;
-    info("$prg: saved $pkgcount packages to " . $tlpdb->root . ".\n");
+    info("$prg: saved $pkgcount packages to ", $tlpdb->root, ".\n");
   }
   exit(0);
 }
@@ -841,10 +751,11 @@ nonexistent filename, e.g., C<--catalogue=/nonesuch>.
 
 By default, packages for which the only change is in the Catalogue data
 are not marked as updated and written with new revisions. This option
-checks the Catalogue data against that in I<tlpdb> (typically tlnet or
-tlpretest), and forces the package to be updated if there are
-differences. We enable this from time to time to re-sync the package
-information even if the package contents have not changed.
+checks the Catalogue data against that in I<tlpdb> (typically the tlnet
+or tlpretest directories), and forces the package to be updated if there
+are differences. We enable this from time to time in the nightly cron to
+re the package information even if the package contents have not
+changed.
 
 As a consequence, after this has been invoked the first time, the same
 packages will continue to be found as different until I<tlpdb> is
@@ -856,7 +767,7 @@ used to force the new version numbers.
 =item B<--catalogue-dump> I<file>
 
 This is for debugging and development. If specified, and I<file> is
-nonempty, it is <C>require</C>d, instead of reading the XML files from
+nonempty, it is C<require>d, instead of reading the XML files from
 I<Catalogue_dir> from C<--catalogue>. If I<file> is empty or does not
 exist, the XML tree is read, and then dumped (with L<Data::Dumper>) to
 I<file>.
@@ -994,9 +905,11 @@ revisions are always increasing. The check is omitted if
 C<--no-reverse-revision-check> is specified, and the property changes
 are not committed unless C<--fix-reverse-revisions> is given.
 
-If a TeX Catalogue hierarchy is available, additional information from
-the Catalogue is merged into the database (see L<TeXLive::TeXCatalogue>
-and L<TeXLive::TLPOBJ>).
+If a TeX Catalogue hierarchy is available (as it must be for the nightly
+cron), the tags from documentation files (the C<details=> and
+C<language=> strings are merged into the output tlpdb. Other Catalogue
+information is written by a different script,
+tl-dump-catalogue-as-tlpdb (q.v.), to a different tlpdb file.
 
 =head1 SEE ALSO
 
@@ -1004,10 +917,13 @@ The modules in C<Master/tlpkg/TeXLive/> (L<TeXLive::TLConfig> and
 the rest), and the other scripts in C<Master/tlpkg/bin/> (especially
 C<tl-update-containers>), the documentation in C<Master/tlpkg/doc/>, etc.
 
+The modules L<TeXLive::TeXCatalogue> and L<TeXLive::TLPOBJ> handle the
+Catalogue information, for the most part.
+
 =head1 AUTHORS AND COPYRIGHT
 
 This script and its documentation were written for the TeX Live
-distribution (L<http://tug.org/texlive>) and both are licensed under the
+distribution (L<https://tug.org/texlive>) and both are licensed under the
 GNU General Public License Version 2 or later.
 
 =cut

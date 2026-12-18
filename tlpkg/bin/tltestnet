@@ -1,12 +1,13 @@
 #!/bin/sh -e
 # $Id$
 # Public domain.  Originally written 2019, Karl Berry.
-# Run an update of tlnet, but in a test directory, and
-# using PATH rather than the reference tree,
+# Run tl-update-tlpdb and (optionally) tl-update-tlnet,
+# but in a test directory, and using PATH rather than the reference tree,
 # so changes to the infrastructure can be tested without committing.
+# Sort of like cron.tl cut down to the bare minimum.
 
 if test $# -gt 2; then
-  echo "Usage: $0 [create|update] [only]" >&2
+  echo "Usage: $0 [create|sync] [only]" >&2
   echo "(See the source.)" >&2
   # We could add more options for "fast" or "tlpdb_only" or
   # the catup options below, but just edit the script ...
@@ -16,8 +17,9 @@ fi
 # the subdirectories here are necessary because we make the trial-*
 # directory two levels up. Imagine tstftp = ~ftp, tstlive = ~ftp/texlive.
 testlive=/home/texlive/tstftp/tstlive
-#
 testnet=$testlive/tstnet # equivalent of tlnet.
+
+: ${testnet_tlpdb_only=true} # set manually
 
 # if we don't have the test directory, or if we're asked to,
 # start from scratch:
@@ -28,11 +30,11 @@ if test ! -d $testlive || test x"$1" = xcreate; then
   # populate the test tlnet as a copy of the real one:
   cp -a /home/ftp/texlive/tlnet/ $testnet/
 
-elif test x"$1" = xupdate; then
+elif test x"$1" = xsync; then
   # if the testing goes on across nightly updates, most likely want to
   # get the latest.
   echo "$0: doing rsync from tlnet to $testnet"
-  rsync -av /home/ftp/texlive/tlnet/ $testnet/ \
+  rsync -av --delete /home/ftp/texlive/tlnet/ $testnet/ \
   | tee /tmp/testnetrsync.out | tail -2
 
 elif test $# -ne 0; then
@@ -42,14 +44,15 @@ fi
 
 # with second arg only, quit after creating/updating the files.
 if test x"$2" = xonly; then
-  echo "$0: ${1}d: $testnet"
+  echo "$0: ${1} done: $testnet"
   echo "$0: exiting by request."
   ls -lt $testnet/archive | head
   exit 0
 fi
 
-fast=true # set manually
-if $fast; then
+# 
+: ${testnet_minimal=true}
+if $testnet_minimal; then
   scheme=minimal
   install_pkg=--no-install-pkg
   consistency=--no-consistency
@@ -59,37 +62,39 @@ else
   consistency=
 fi
 
-tlpdb_only=true # set manually
-
 # If texlive.tlpdb needs to be updated, uncomment this.
 # Probably you won't want to commit anything, since this whole script
 # is about testing. But if the result is inconsistent, you can enable
 # the --fix-reverse-revisions option and accept the commits.
 # 
 catup= #--catalogue-compare=$testnet
-if test -n "$catup"; then
-  # save dump of catalogue for subsequent runs; remove when done"
-  catup="$catup --catalogue-dump=${TMPDIR-/tmp}/cat.pl"
-fi
+# save dump of catalogue for subsequent runs; must remove when done:
+catdump=--catalogue-dump=${TMPDIR-/tmp}/cat.pl
 tlut_opt="--commit-max=0 --no-commit"
 #tlut_opt=--fix-reverse-revisions
-cmd="tl-update-tlpdb -v $tlut_opt $catup"
+tlut_output= #"-o /tmp/tlut"
+cmd="tl-update-tlpdb -v $tlut_opt $catup $catdump $tlut_output"
 
 echo
 echo "$0: will run:"
 echo "  `command -v tl-update-tlpdb`"
 echo "that is:"
-echo "  $cmd"
+echo "  $cmd" | fmt
+date
 printf "CTRL-c now if that's the wrong hierarchy or options ..."
 sleep 8 # chance to interrupt if in wrong place.
 echo; echo
 
+# 
 $cmd
-if $tlpdb_only; then exit 0; fi
+status=$?
+if $testnet_tlpdb_only; then
+  echo "$0: only tlpdb updated, by request."
+  echo "$0: exit status = $status"
+  exit $status
+fi
 
 # run out of PATH, not the reference tree.
-tl-update-tlnet --dest $testnet --scheme $scheme $install_pkg $consistency
-
-# for when we were testing with cow-shell; we have given up on it nowadays.
-# tl-update-testcow is in archive/.
-#tl-update-testcow --cow --dest $testnet --scheme $scheme $install_pkg $consistency
+set -x
+tl-update-tlnet --critical --dest $testnet --scheme $scheme \
+                $install_pkg $consistency

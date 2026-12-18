@@ -50,7 +50,7 @@ sub main {
   for my $pkgname ($tlpdb->list_packages) {
     my $tlpobj = $tlpdb->get_package ($pkgname);
     $tlpobj->update_from_catalogue ($texcat);
-    $tlpobj->writeout (*STDOUT, 1); # the 1 means write only catalogue fields
+    $tlpobj->writeout (*STDOUT, "catonly"); # write only the catalogue fields
     print "\n";
   }
   return 0;
@@ -114,7 +114,7 @@ nonexistent filename, e.g., C<--catalogue=/nonesuch>.
 =item B<--catalogue-dump> I<file>
 
 This is for debugging and development. If specified, and I<file> is
-nonempty, it is <C>require</C>d, instead of reading the XML files from
+nonempty, it is C<require>d, instead of reading the XML files from
 I<Catalogue_dir> from C<--catalogue>. If I<file> is empty or does not
 exist, the XML tree is read, and then dumped (with L<Data::Dumper>) to
 I<file>.
@@ -124,9 +124,9 @@ runs will use it, which is much faster than reading the XML. However,
 you must not forget to delete the file when done, since there is no
 check for staleness.
 
-Also, don't use this if you are working on the Catalogue reading
-routines (L<TeXLive::TeXCatalogue>), since they won't get invoked at all
-if the dump is read.
+Also, don't use this dump option if you are working on the Catalogue
+reading routines (L<TeXLive::TeXCatalogue>), since they won't get
+invoked at all if the dump is read.
 
 =item B<--help>
 
@@ -152,7 +152,7 @@ maintained by CTAN.
 The idea is to separate the Catalogue information from the main tlpdb,
 so that when the Catalogue information changes, the TL package does not
 need to be updated, that is, re-downloaded in its entirety.  CTAN should
-be free to make mass updates of the Catalogue information, notably
+be free to make mass updates of the Catalogue information, such as in
 the topic lists, without that causing mass downloads in TL installations.
 
 So this is run from cron (via the C<tl-update-auto> script) to create a
@@ -161,12 +161,41 @@ C<texlive-scripts> package. Then C<tlmgr> can read this Catalogue tlpdb
 when the info is actually needed (C<tlmgr info> and C<tlmgr search>),
 but Catalogue changes won't affect the TL package revision numbers and updates.
 
+=head2 EXCEPTION
+
+Exception: the C<details=> and C<language=> strings in tlpdb, such as
+
+  texmf-dist/doc/latex/12many/12many.pdf details="Package documentation"
+  ...
+  texmf-dist/doc/latex/yagusylo/README details="Readme" language="en"
+
+come from the Catalogue, but we include them in the main tlpdb
+nevertheless. Mostly because texdoc looks for those details strings to
+prioritize which docs to show.
+
+Specifically, if we put those lines in the catalogue.tlpdb, all the
+filenames would be in both places, which sounds ripe for error. Worse,
+texdoc would have to change to look there (it reads texlive.tlpdb
+directly, not running tlmgr).
+
+Thus, we keep the C<details=> and C<language=> strings in the main
+texlive.tlpdb. These strings hardly ever change, so it seems this is the
+lesser evil. Hopefully CTAN won't ever decide to change the strings
+"Package documentation" or "Readme" to something else.
+
+It would be much cleaner to completely separate the catalogue stuff from
+the non-catalogue stuff, but given the above, it seems there is no
+good way to achieve that.
+
 =head1 SEE ALSO
 
 The modules in C<Master/tlpkg/TeXLive/>, especially
-L<TeXLive::TeXCatalogue>, and the other scripts in C<Master/tlpg/bin/>
+L<TeXLive::TeXCatalogue>, and the other scripts in C<Master/tlpkg/bin/>
 (especially C<tl-update-tlpdb>), the documentation in
 C<Master/tlpkg/doc/>, etc.
+
+The modules L<TeXLive::TeXCatalogue> and L<TeXLive::TLPOBJ> handle the
+Catalogue information, for the most part.
 
 =head1 AUTHORS AND COPYRIGHT
 
