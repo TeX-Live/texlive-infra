@@ -1,6 +1,10 @@
 (This file public domain.  Originally written by Norbert Preining and
 Karl Berry, 2010.)
 
+<p><b>tlmgr 81651 (released 20dec26):</b>
+<li>for <tt>tlmgr dump-tlpdb</tt>, implement --catalogue option to
+include, omit, or output only the Catalogue data.
+
 <p><b>tlmgr 81627 (released 18dec26):</b>
 <li>find Catalogue data in texlive-catalogue-only.tlpdb; now omitted
 from texlive.tlpdb.
