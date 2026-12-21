@@ -427,7 +427,7 @@ my @TLP_working = qw(
     genealogy genealogytree gender gene-logic genealogy-profiles
     genmpage gensymb gentium-otf gentium-sil gentle gentombow geometry
     geradwp german germbib germkorr geschichtsfrkl
-    getfiledate getitems getmap getoptk gettitlestring gfnotation
+    getfiledate getitems getitems3 getmap getoptk gettitlestring gfnotation
     gfsartemisia gfsbaskerville gfsbodoni gfscomplutum gfsdidot gfsdidotclassic
     gfdl gfsneohellenic gfsneohellenicmath
     gfsporson gfssolomos
