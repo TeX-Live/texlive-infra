@@ -112,7 +112,7 @@ my @TLP_working = qw(
     beamertheme-light beamertheme-metropolis beamertheme-mirage
     beamertheme-niederrhein beamertheme-npbt
     beamertheme-phnompenh beamertheme-pure-minimalistic beamertheme-rainbow
-    beamertheme-saintpetersburg beamertheme-simpledarkblue
+    beamertheme-saiku beamertheme-saintpetersburg beamertheme-simpledarkblue
     beamertheme-simpleplus beamertheme-spectrum
     beamertheme-tcolorbox beamertheme-trigon beamertheme-upenn-bc
     beamertheme-westlake
@@ -632,7 +632,7 @@ my @TLP_working = qw(
     makecell makecirc makecmds makecookbook
     makedtx makeglos makegobbler makelabels makeplot maker makerobust
     makeshape malagasy-numberwords mandi manfnt manfnt-font manuscript manyind
-    marathi marcellus margazhi margbib marginalia
+    maplemono-otf marathi marcellus margazhi margbib marginalia
     marginfit marginfix marginnote maritime markdown marvosym
     matapli matc3 matc3mem match_parens matchedsplit
     math-into-latex-4 math-operator math-shorthandz

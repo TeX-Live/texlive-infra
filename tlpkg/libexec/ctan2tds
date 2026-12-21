@@ -976,6 +976,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'manual',	"die 'skipping, in knuth-lib knuth-local cmextra'",
  'mapcodes',    "die 'skipping, nosell (old latex) license'",
  'maple',       "die 'skipping, noinfo license'",
+ 'maplemono-otf',	"&MAKEflatten",
  'margazhi',	"&MAKEflatten",
  'marigold',    "die 'skipping, nonfree font'",
  'marvosym',    "&MAKEcopy",
