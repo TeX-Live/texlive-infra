@@ -2900,7 +2900,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'vruler',      '^..[^s].*\.sty', # not miscdoc.sty
  'wallcalendar','i18n|\.lua$|' . $standardtex,
  'wasy',        'wasyfont\.tex',
- 'westlakethesis','westlake-(badge|logo|paint).*|' . $standardtex,
+ 'westlakethesis','WESTLAKE-cn.pdf|westlake-(badge|logo|paint).*|' . $standardtex,
  'witharrows',  'witharrows\.tex|' . $standardtex,
  'wordcount',   '\.tex',
  'worldflags',	'worldflag_.*tex$|' . $standardtex,
