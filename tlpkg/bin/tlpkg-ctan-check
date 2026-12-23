@@ -323,7 +323,7 @@ my @TLP_working = qw(
     dtk dtk-bibliography dtxdescribe dtxgallery dtxgen
     dtxtut ducksay duckuments duerer duerer-latex duotenzor dutchcal
     dvdcoll dvgloss dviasm dviincl dviinfox
-    dvipsconfig dynamicnumber dynblocks dynkin-diagrams dyntree
+    dvipsconfig dvisirule dynamicnumber dynblocks dynkin-diagrams dyntree
   e-french ean ean13isbn easing easter easy easy-todo
     easybook easydtx easyfig easyfloats easyformat easylist easyreview
     ebezier ebgaramond ebgaramond-maths ebong ebook ebproof ebsthesis
