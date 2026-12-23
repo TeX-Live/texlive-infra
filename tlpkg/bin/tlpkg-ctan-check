@@ -344,7 +344,7 @@ my @TLP_working = qw(
     endnotes endnotes-hy endnotesj endofproofwd
     engpron engrec engtlc enigma enotez
     enslyonreview enslyonstage ensps-colorscheme
-    enumext enumitem enumitem-zref enumsub
+    enumext enumitem enumitem-zref enumsub enumtable
     envbig envelope-letter enverb environ envlab eolang eoldef
     epcqrcode epigrafica epigram epigraph epigraph-keys epiolmec eplain
     epsdice epsf epsf-dvipdfmx epsincl epslatex-fr
@@ -1084,7 +1084,8 @@ my @TLP_working = qw(
     wnri wnri-latex wordcloud wordcount wordle wordlike worldflags worksheet
     wrapblock wrapfig wrapfig2 wrapstuff wrapstuff-doc-en
     writeongrid wsemclassic wsuipa wtref
-  xargs xassoccnt xbmks xcharter xcharter-math xcite xcjk2uni xcntperchap
+  xargs xassoccnt xbmks xcharter xcharter-math xcite xcjk2uni
+    xcm-unicode xcntperchap
     xcolor xcolor-material xcolor-solarized
     xcomment xcookybooky xcpdftips xdoc xduthesis xdvipsk-support xduts
     xebaposter xechangebar xecjk xecolor xecyr xecyrmongolian xeindex xellipsis
