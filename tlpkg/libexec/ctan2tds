@@ -4337,6 +4337,7 @@ $standardttf = '\.ttf|\.TTC';
  'ctanify'              => '\.1$',
  'dosepsbin'            => 'dosepsbin.man',
  'dviasm'		=> '\.1$',
+ 'dvisirule'		=> '\.1$',
  'dtxgen'		=> '\.1$',
  'easydtx'		=> '\.1$',
  'eolang'		=> '\.1$',
