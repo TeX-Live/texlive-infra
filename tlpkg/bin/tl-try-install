@@ -25,6 +25,10 @@ repo=$Master
 strict=
 verbose=
 
+# We don't want to resume an installation when testing,
+# unless that's what is being tested (--resume).
+TEXLIVE_INSTALL_ENV_NOCHECK=1; export TEXLIVE_INSTALL_ENV_NOCHECK
+
 while test $# -gt 0; do
   case $1 in
   -o)            shift; instdir=$1;;
@@ -32,6 +36,7 @@ while test $# -gt 0; do
   -P|--parallel) parallel=TL_PREFETCH=auto;;
   -q|--quiet)    quiet=true;;
   -r|--repo)     shift; repo=$1;;
+  --resume)      unset TEXLIVE_INSTALL_ENV_NOCHECK;;
   -strict|--strict) strict=-strict;;
   -sz|--sizes)   output_sizes=true;;
   -v|-vv)        verbose=$1;;

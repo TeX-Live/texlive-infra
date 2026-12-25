@@ -41,8 +41,9 @@ while test $# -gt 0; do
   --no-adjust-repo)    adjust_repo=0;;
   --no-consistency)    check_consistency=false;; # takes a long time.
   --no-install-pkg)    update_install_pkg=false;;# trunk update after freeze
-  --no-testinstall|-N) testinstall=false;;       # and no updates; quit early.
+  --no-testinstall)    testinstall=false;;       # and no updates; quit early.
   --no-tlmgr-check)    check_tlmgr_update=false;; # fails at pretest setup.
+  -N)                  update_install_pkg=false; testinstall=false;;
   --recreate)          recreate=--recreate;;
   --scheme)            shift; scheme=$1;;        # scheme for test install.
   --testlocation)      shift; tltrybase=$1;;
@@ -155,8 +156,6 @@ if $update_install_pkg; then
     echo "$prg: tl-update-install-pkg failed, goodbye." >&2
     exit 1
   fi
-else
-  :
 fi
 END_COW
 

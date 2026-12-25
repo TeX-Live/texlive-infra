@@ -2571,6 +2571,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'lt3luabridge','lt3luabridge\.(tex|sty)$',
  'ltxkeys',     '\.sty|\.clo|\.ldf|\.cls|\.def|\.fd$',  # not cfg
  'lua-check-hyphen', '\.lua|' . $standardtex,
+ 'lua-font-config',  '\.sty|(?<!lfc-get-locale-info)\.lua$',
  'lua-ul',	'\.lua|' . $standardtex,
  'lua-uni-algos',    '\.lua|' . $standardtex,
  'lua-unicode-math', '^[lt].*(sty|lua|fd)$',	# not generate*.lua

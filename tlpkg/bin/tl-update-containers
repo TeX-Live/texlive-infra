@@ -1,14 +1,14 @@
 #!/usr/bin/env perl
 # $Id$
-# Copyright 2008-2024 Norbert Preining
+# Copyright 2008-2026 Norbert Preining
 # This file is licensed under the GNU General Public License version 2
 # or any later version.
 # 
 # Generate TeX Live container file(s) for all packages,
 # except excluding (by default) critical infrastructure packages.
 # 
-# Packages can be specified on the command line, but this is not
-# advertised because it does not work reliably, and has never been
+# Packages to recreate can be specified on the command line, but this is
+# not advertised because it does not work reliably, and has never been
 # necessary to fix.
 
 BEGIN {
@@ -38,6 +38,7 @@ my $opt_master;
 my $opt_nosetup = 0;
 my $opt_recreate = 0;
 my $opt_relative = 1;
+my $opt_update_force = "";
 my $opt_version = 0;
 my $opt_help = 0;
 my $opt_nosign = 0;
@@ -45,7 +46,7 @@ my $opt_nosign = 0;
 TeXLive::TLUtils::process_logging_options();
 GetOptions(
   "all|a"       => \$opt_all,
-  "dry-run|n"	  => \$opt_dry,
+  "dry-run|n"	=> \$opt_dry,
   "gpgcmd=s"    => \$opt_gpgcmd,
   "location=s"  => \$opt_location, 
   "master=s"    => \$opt_master,
@@ -53,7 +54,8 @@ GetOptions(
   "no-sign"     => \$opt_nosign,
   "recreate"    => \$opt_recreate,
   "relative!"   => \$opt_relative,
-  "version"	    => \$opt_version,
+  "update-force=s" => \$opt_update_force,
+  "version"	=> \$opt_version,
   "help|?"      => \$opt_help) or pod2usage(1);
 
 pod2usage("-exitstatus" => 0, "-verbose" => 2) if $opt_help;
@@ -145,7 +147,10 @@ sub main {
       }
     }
 
-    for my $pkg (@packs) {
+    # add spaces at beginning and end of list so we can use \s to search.
+    my $update_force = $opt_update_force ? " $opt_update_force " : undef;
+
+    for my $pkg (sort @packs) {
       # by definition, any 00texlive... package does not need containers.
       next if $pkg =~ /00texlive/;
 
@@ -161,11 +166,19 @@ sub main {
           next;
         }
       }
+
+      if ($update_force && $update_force =~ /\s$pkg\s/) {
+        info ("$prg: Update forced for: $pkg\n");
+        push (@todopacks, $pkg);
+        push (@pkgs_updated, $pkg);
+      }
+
       my $oldrev = 0;
       if (-r "$opt_containerdir/$pkg.tar.$type"
           && defined($archiverevs{$pkg})) {
         $oldrev = $archiverevs{$pkg};
       } else {
+        debug("  no oldrev, new package: $pkg\n");
         push (@pkgs_new, $pkg);
       }
 
@@ -393,7 +406,7 @@ sub main {
     }
   }
   # next we remove containers for packages that have been deleted.
-  REMOVEPACK: for my $op (@removepacks) {
+  REMOVEPACK: for my $op (sort @removepacks) {
     foreach my $manualpkgre (@TeXLive::TLConfig::CriticalPackagesList) {
       # we match the initial string of the package name, so that all the
       # .arch packages are skipped, too
