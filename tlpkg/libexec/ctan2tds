@@ -731,6 +731,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'hvlogos',	"&MAKEflatten",
  'hvpygmentex',	"&MAKEflatten",
  'hvqrurl',     "&MAKEflatten",
+ 'hypernat',	  "die 'skipping, obsolete on ctan'",
  'hybrid-latex',  "die 'skipping, no self-locating of Python modules'",
  'hyphen-german', "die 'skipping, part of hyph-utf8'",
  'hyphen-spanish',"die 'skipping, part of hyph-utf8'",

@@ -488,7 +488,7 @@ my @TLP_working = qw(
     hust-beamer hustthesis hustvisual
     hvarabic hvextern hvfloat hvindex hvlogos hvpygmentex hvqrurl
     hwemoji hycolor hypcap hypdestopt hypdoc hypdvips
-    hyper hyperbar hypernat hyperref hyperxmp
+    hyper hyperbar hyperref hyperxmp
     hyph-utf8 hyphen-base
     hyphenat hyphenex hyplain
   iacrj iaria iaria-lite ibarra ibrackets ibycus-babel ibygrk icite icsv
