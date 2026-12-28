@@ -2805,6 +2805,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'tap',         ,'tap.tex',
  'tasks',	'\.(sty|cfg)$',		# not tasks-manual.cls
  'taylor',      'diagrams.tex',
+ 'tabularray',	'\.sty',		# not tblrdoc.cls
  'tds',		'NULL',			# doc pkg
  'termmenu',    '\.tex',
  'termsim',	'\.sty',		# not ctxdoc-en.cls
