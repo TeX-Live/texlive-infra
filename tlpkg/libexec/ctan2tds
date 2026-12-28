@@ -511,7 +511,6 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'dvisun',	"die 'skipping, ancient program'",
  'dvisvgm-def', "die 'skipping, replaced by graphics-def'",
  'dvivue',	"die 'skipping, windows binary'",
- 'easy',        "&MAKEeasy",
  'easybook',    "&MAKEflatten",
  'easylatex',   "die 'skipping, complicated perl modules, sorry'",
  'ebib',        "die 'skipping, as it is Emacs'",
@@ -1874,6 +1873,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'doodle-icons'		=> '&POST_onelevel',
  'dozenal'		=> '&POSTdozenal',
  'e-french'		=> '&POSTe_french',
+ 'easy'			=> '&POST_onelevel',
  'easydtx'		=> '&POST_do_man',
  'embedfile'		=> '&POSTembedfile',
  'emotion'		=> '&POST_onelevel',
@@ -6118,17 +6118,6 @@ sub MAKEdisser
   &donormal ("nosetup");
 }
 
-sub MAKEeasy {
- &setup;
- chdir("$DEST/doc/$whichdocformat/$package");
- &SYSTEM("$MV doc/* $DEST/doc/$whichdocformat/$package");
-   &buildfilelist;
-   &dotex;
-   &domakeindex;
-   &dosource;
-   &killfiles ($moreclean{$package}, "more") if $moreclean{$package};
-}
-
 sub MAKEfootnpag {
  &setup;
  chdir("$DEST/doc/$whichdocformat/$package");
@@ -8903,8 +8892,9 @@ sub POST_onelevel {
 
   # move files in doc[s]/ up to cwd. If there are clashes, will error out.
   print "\t  onelevel: moving doc[s]/ up a level\n";
-  &xsystem ("$MV doc/* .") if -d "doc";
-  &xsystem ("$MV docs/* .") if -d "docs";
+  for my $doc (glob ("*doc*")) {
+    &xsystem ("$MV $doc/* .") if -d $doc
+  }
 
   # If moved a source/ subdir with dtx|ins, do runins; e.g., rwth-ci.
   # We do this here since the normal runins in donormal doesn't see
