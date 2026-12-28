@@ -2309,6 +2309,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'babel-french',        '\.lua|' . $standardtex,
  'babel-georgian',      'georgiancaps\.tex|' . $standardtex,
  'babel-latin',		'\.lua|' . $standardtex,
+ 'babel-vietnamese',	'\uvnenc.tex|' . $standardtex,
  'babelbib',    '\.bdf|\.sty',
  'babelbidi',	'^[^a].*\.sty|\.def|\.lua',  # not amikhteh-logo.sty
  'bagpipe',	'bagpipex?\.(tex|ini)',
