@@ -600,6 +600,7 @@ my @TLP_working = qw(
     lstaddons lstbayes lstfiracode
     lt3graph lt3luabridge lt3matrix lt3rawobjects
     ltablex ltabptch ltb2bib ltmermaid ltsaskaita
+    lttalk-theme-tuc-2019 lttalk-themeengine
     ltx-talk ltxcmds ltxdockit ltxfileinfo ltxguidex ltximg
     ltxkeys ltxmisc ltxnew ltxtools
     lua-alt-getopt lua-calendrica lua-check-hyphen lua-font-config
