@@ -2067,7 +2067,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'simple-thesis-dissertation' => '&POST_simple_rmFonts',
  'simplesystemtex'	=> '&POSTsimplesystemtex',
  'spim-phdthesisthemes' => '&POST_onelevel',
- 'splitindex'		=> '&POST_do_man',
+ #insecure 'splitindex'		=> '&POST_do_man',
  'sqltex',		=> '&POSTsqltex',
  'starray'		=> '&POST_onelevel',
  'startex'		=> '&POST_otherformat',
@@ -2811,7 +2811,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'smartdiagram','code\.tex|' . $standardtex,
  'songproj',	'\.sty',		# not .py
  'spanish',     'NULL',  # babel conflict
- 'splitindex',  'splitindex\.tex|' . $standardtex,
+ 'splitindex',  'NULL', # insecure splitindex\.tex|' . $standardtex,
  'spotcolor',   'spotcolor.*\.tex|' . $standardtex,
  'standalone',	'standalone\.tex|' . $standardtex,
  'startex',     '\.(tex|stx|lan)$',
@@ -3456,6 +3456,7 @@ $standardsource = '(\.(bat|c|drv|[dem]tx|fea|fdd|ins|mk|sfd|dbj|mbs)'
  'runcode',             'NULL',                 # not .fea
  'selnolig',            'NULL',                 # not .fea
  'shipunov',		'NULL',                 # .bat in scripts
+ 'splitindex',		'NULL',			# insecure
  'sqltex',		'.',
  'stex',		'NULL',			# handled in post fn
  'tds',			'NULL',			# doc pkg
@@ -4289,7 +4290,7 @@ $standardttf = '\.ttf|\.TTC';
  'spix'			=> '\.py$',
  'sqltex'		=> 'sqltex$',
  'srcredact'		=> '\.pl$',
- 'splitindex'           => 'splitindex\.pl$',
+ #insecure 'splitindex'           => 'splitindex\.pl$',
  'sty2dtx'              => '\.pl$',
  'svn-multi'            => 'svn-multi\.pl$',
  'tex4ebook'		=> 'tex4ebook$',
@@ -4415,7 +4416,7 @@ $standardttf = '\.ttf|\.TTC';
  'runtexfile'		=> '\.1$',
  'spix'			=> '\.1$',
  'show-pdf-tags'	=> '\.1$',
- 'splitindex'           => '\.1$',
+ #insecure 'splitindex'           => '\.1$',
  'spanish-mathml-intent'=> '\.1$',
  'srcredact'            => '\.1$',
  'sty2dtx'              => '\.1$',
