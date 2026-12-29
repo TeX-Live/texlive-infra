@@ -1764,6 +1764,9 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'nwejm'		=> '&PREHOOK_flatten1',
  'optex'		=> '&PREHOOK_optex',
  'optexcount'		=> '&PREHOOK_optexcount',
+ 'osglecture'		=> '&PREHOOK_flatten1',
+ 'osglistings'		=> '&PREHOOK_flatten1',
+ 'osgmodes'		=> '&PREHOOK_flatten1',
  'osgstyler'		=> '&PREHOOK_flatten1',
  'pgfornament'		=> '&PREHOOK_flatten1',
  'pdfjam'		=> '&PREHOOK_flatten1',
@@ -2285,7 +2288,7 @@ $standardtex_base
 # pattern generates a warning.
 # 
 $standardtex = "($standardtex_base"
-               . '|(?<!(?:build|verapdf-baseline|config-core))\.lua$)';
+               . '|(?<!(?:build|verapdf-baseline|config-(?:core|lttalk)))\.lua$)';
 $standardtex_py = "($standardtex_base" . '|\.py$)'; # next time we need .py
 $standardtex_py = $standardtex_py; # avoid useless warning until then
 #
@@ -3493,6 +3496,7 @@ $standardsource = '(\.(bat|c|drv|[dem]tx|fea|fdd|ins|mk|sfd|dbj|mbs)'
  'ltximg',	'NULL',                 # doc, no need to build
  'njuvisual',	'njuvisual.dtx',	# not njuvisual-curves.dtx
  'nwafuthesis',	'nwafuthesis.dtx',
+ 'osglecture',	'osglecture.dtx',	# not osglecture-adapters.dtx
  'paper',       'install',
  'robotarm',	'NULL',                 # dtx is just doc
  'seuthesis',   'NULL',                 # don't want to run iconv, etc.
@@ -3724,6 +3728,9 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'nwafuthesis'	=> 'xetex',
  'nwejm'	=> 'tex',
  'nomentbl'     => 'latex -translate-file=empty.tcx',   # no 8-bit
+ 'osglecture'	=> 'etex',
+ 'osglistings'	=> 'etex',
+ 'osgmodes'	=> 'etex',
  'osgstyler'	=> 'etex',
  'outoruby'	=> 'etex-answer-y',
  'pbsheet'      => 'latex',  # requires interaction

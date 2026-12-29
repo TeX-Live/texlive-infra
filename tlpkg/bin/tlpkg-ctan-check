@@ -729,7 +729,8 @@ my @TLP_working = qw(
     opencolor openglyph openmoji open-everyday-symbols opensans oplotsymbl
     opteng optex optexcount optidef optikz optional options
     orbitals orcidlink ordinalpt orientation orkhun
-    oscola osgstyler oststud oswald ot-tableau othello othelloboard
+    oscola osgdoc osglecture osglistings osgmodes osgstyler oststud
+    oswald ot-tableau othello othelloboard
     ou-tma oubraces oup-authoring-template
     outerhbox outilsgeomtikz outline outliner outlines outlining outoruby
     overarrows overlays overlock overpic
