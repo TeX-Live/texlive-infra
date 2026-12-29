@@ -37,7 +37,7 @@ my @TLP_working = qw(
     alg algobox algolrevived
     algorithm2e algorithmicx algorithmlite algorithms algpseudocodex algxpar
     aliascnt aligned-overset
-    alkalami allrunes almendra almfixed alnumsec
+    alkalami allo-otf allrunes almendra almfixed alnumsec
     alpha-persian alphalph
     alterqcm altfont altsubsup amiri amiweb2c-guide amnestyreport
     amsaddr amscdx amscls amscls-doc amsfonts amslatex-primer
