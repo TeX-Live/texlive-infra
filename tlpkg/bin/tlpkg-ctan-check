@@ -170,7 +170,7 @@ my @TLP_working = qw(
     boolalg boolexpr boondox bootstrapicons bophook
     borceux bosisio boustrophedon
     boxedminipage boxhandler bpchem bpolynomial
-    br-lex bracealign bracketkey braids braille braket
+    br-lex bracealign bracketkey braidedribbons braids braille braket
     brandeis-dissertation brandeis-problemset brandeis-thesis brandstyler
     breakcites breakurl bredzenie breqn bropd broydensolve brushscr
     bubblesort buctthesis bullcntr bundledoc burmese
@@ -277,7 +277,8 @@ my @TLP_working = qw(
     ctable ctablestack ctex ctex-faq
     cubedraw culmus cuprum cursolatex cuisine
     currency currfile curriculum-vitae currvita curve curve2e curves
-    custom-bib customdice customenvs cutwin cv cv4tw cvss cweb-latex
+    custom-bib customdice customenvs cutwin
+    cv cv4tw cvcitations cvss cweb-latex
     cyber cybercic cyklop cyrillic cyrillic-modern cyrplain
   dad dancers dantelogo darkmode
     dashbox dashrule dashrulex dashundergaps data-driven-visualization
@@ -612,7 +613,7 @@ my @TLP_working = qw(
     luabibentry luabidi luabreakurl
     luacas luacensor luacjk luacode luacolor luacomplex luacoolprop luadraw
     luafindfont luagcd luahttp luahyperbolic luahyphenrules
-    luaimageembed luaindex luainputenc luakeys luakeyval
+    luaimageembed luaindex luainputenc luajulia luakeys luakeyval
     lualatex-doc-de
     lualatex-math lualatex-truncate lualibs lualinalg lualineno
     luamathaccents luamathalign luamaths
@@ -892,7 +893,7 @@ my @TLP_working = qw(
     se2thesis seasonalletters seatingchart
     secdot secnum secretx section sectionbox sectionbreak sectsty seealso
     selectp selinput selnolig
-    semantex semantic semantic-markup semaphor semcat
+    semantex semantic semanticmath semantic-markup semaphor semcat
     semesterplanner semesterplannerlua seminar semioneside semproc semtex
     sepfootnotes sepnum seqcalc seqsplit
     serbian-apostrophe serbian-date-lat serbian-def-cyr serbian-lig
@@ -963,7 +964,7 @@ my @TLP_working = qw(
     technics technion-thesis-template ted telprint
     templates-fenn templates-sommer templatetools tempora temporal-logic
     tengwarscript tenkana
-    tensind tensor tensormatrix tensorstyles
+    tensind tensor tensor-decomp tensormatrix tensorstyles
     termcal termcal-de termes-otf
     terminalcode terminaltrees termlist termmenu termsim
     testhyphens testidx
@@ -1018,7 +1019,7 @@ my @TLP_working = qw(
     tokcycle tokenizer tokglobalstack tokgroupmark tokmap tokstools
     tonevalue tongjithesis toolbox tools
     topfloat topiclongtable topletter toptesi
-    totalcount totcount totpages
+    tornpaper totalcount totcount totpages
     tpic2pdftex tpslifonts tqft
     tracklang traffic-light-protocol trainmap
     trajan tram tramlines transcript transition-metals

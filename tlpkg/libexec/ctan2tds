@@ -705,7 +705,6 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'he-le-na',    "die 'skipping, nonfree (shareware) license'",
  'helmholtz-ellis-ji-notation', "&MAKEflatten",
  'helvetic',	"die 'skipping, part of urw-base35, frozen'",
- 'hauthesis',	"&MAKEflatten",
  'heros-otf',	"&MAKEflatten",
  'hershey',	"die 'skipping, ancient font'",
  'heuristica',	"&MAKEflatten",
@@ -1921,6 +1920,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'hadith'		=> '&POST_onelevel',
  'hawkdraw'		=> '&POSThawkdraw',
  'haranoaji'		=> '&POST_preserve_postcode',
+ 'hauthesis'		=> '&POST_onelevel',
  'hebdomon'		=> '&POST_onelevel',
  'hicite'		=> '&POSThicite',
  'hithesis'		=> '&POSThithesis',
@@ -2602,6 +2602,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'luabidi',	'(arabmaths|footnoterule)|' . $standardtex,
  'luacoolprop',	'[pt]-luacoolprop.tex|' . $standardtex, # plain and context
  'luaintro',    'NULL',         # doc pkg
+ 'luajulia',	'luajulia-server.jl|' . $standardtex,
  'luakeys',	'\.lua|luakeys(-debug)?\.tex|' . $standardtex,
  'lualatex-math', '\.sty',      # not phst-doc.cls
  'luamathalign','luam.*\.lua|\.sty',	# not build.lua
@@ -2873,6 +2874,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'tokstools',	'tokstools\.tex|' . $standardtex,
  'tools',       '\.cfg|\.sty|\.clo|\.cls|\.def|\.fd$|.?\.tex|^\.tex$',
  'toptesi',	'toptesi\.cfg|\.sty|\.cls',
+ 'tornpaper',	'tornpaper\.py|tornpaper-grain\.jpg|' . $standardtex,
  'translation-array-fr',        'NULL', # doc
  'translation-europecv-de',     'NULL', # doc
  'translation-tabbing-fr',      'NULL', # doc
@@ -3874,6 +3876,7 @@ $standardmp = '\.mp$';
  'metapost-colorbrewer','colorbrewer-[cr].*mp',	# not -sampler
  'metapost-examples',	'NULL',		# doc package
  'minim-hatching',	'.*g\.mp',	# not doc.mp
+ 'mparrows',	'mparrows.mp',	# not mparrowsexamples.mp
  'mpattern',    'mpattern.mp',  # don't install test.mp
  'mp3d',        '^(3d|ani)',    # not examples
  'mpman-ru',    'NULL',         # doc package
