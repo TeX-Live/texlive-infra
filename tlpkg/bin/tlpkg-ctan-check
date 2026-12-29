@@ -955,7 +955,7 @@ my @TLP_working = qw(
     tabriz-thesis tabstackengine tabto-generic tabto-ltx
     tabu tabular2 tabularray-abnt tabularborder tabularray tabularcalc
     tabularew tabularht
-    tabulary tabvar tagdirtree tagging tagpair tagpdf
+    tabulary tabvar tagdirtree tagging tagpair tagpax tagpdf
     talk talkpal talos tamefloats
     tamethebeast tamu-talk tango tangocolors tangramtikz tap tapir tasks
     tblnotes tblr-extras tcbnestbreak tcbpagefootnote

@@ -39,6 +39,7 @@ $RMDIR_EMPTY = "find -type d -empty -delete -print"; # GNU find for simplicity
 $| = 1;
 select ((select (STDERR), $| = 1)[0]);
 
+(my $prg = $0) =~ s,.*/,,;
 $RAW_DIR = getcwd();     # where we start from (raw dir)
 chdir "../tmp.cooked" || die "chdir(../tmp.cooked) failed: $!";
 $COOKED_TOP = getcwd();  # output (cooked) directory paren
@@ -2825,6 +2826,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'tasks',	'\.(sty|cfg)$',		# not tasks-manual.cls
  'taylor',      'diagrams.tex',
  'tabularray',	'\.sty',		# not tblrdoc.cls
+ 'tagpax',	'\.sty|tagpax.*\.lua$', # not top-level roundtrip.lua
  'tds',		'NULL',			# doc pkg
  'termmenu',    '\.tex',
  'termsim',	'\.sty',		# not ctxdoc-en.cls
@@ -3549,12 +3551,10 @@ sub specialins {
   return "";
 }
 
-# ltxtable.tex in carlisle uses the {filecontents} environment to write
-# ltxtable.sty.  Unfortunately if the file exists anywhere in the input
-# tree, it won't be written, and of course TL already has it installed.
-# So set TEXINPUTS to only the directories actually needed for the run,
-# so that latex will not find our installed ltxtable.sty.
-my $core_latex = "$Master/texmf-dist/tex/latex";
+# sometimes the ins/dtx to run are in a subdir.
+%specialinsdir = (
+  'tagpax'	=> 'source',
+);
 
 %specialinsrunner = (
  'abspos'	=> 'etex',
@@ -4579,6 +4579,7 @@ for (@ARGV) { # we don't actually support multiple packages in one run
     warn "$0: $packagedir not a directory, skipping.\n";
     next;
   }
+  print "$prg: doing $packagedir\n";
 
   &set_dir_defaults ($opt_ctan_dir);
 
@@ -4626,7 +4627,9 @@ for (@ARGV) { # we don't actually support multiple packages in one run
   }
   &sanitize_file_names ($COOKED_PKG);
 
-  &xchdir ($RAW_DIR);  # pop back to top-level raw dir for next package.
+  #&xchdir ($RAW_DIR);  # pop back to top-level raw dir for next package,
+                        # but multiple packages are not supported, so don't.
+  print "$prg: $packagedir done.\n";
 }
 
 
@@ -4640,6 +4643,8 @@ for (@ARGV) { # we don't actually support multiple packages in one run
 #
 sub sanitize_file_names {
   my ($dir) = @_;
+
+  print "\t sanitize_file_names($dir)\n";
   # -0 in case of spaces or other chars in filenames, which would be
   # parsed into words by the shell otherwise, cause trouble with svn, etc.
   if (-d $dir) {
@@ -4650,6 +4655,7 @@ sub sanitize_file_names {
   } else {
     die "$0:sanitize_file_names: not a directory, goodbye: $dir\n";
   }
+  print "\t sanitize_file_names($dir) done.\n";
 }
 
 
@@ -4937,10 +4943,12 @@ sub setup {
   &SYSTEM ("find -name '._*' | xargs $RM");
   &SYSTEM ("find -name __pycache__ | xargs $RM -r");
 
-  return if $ctl eq "nocopytodoc";
-  # copy everything to the doc directory
-  # and work in there.
-  &SYSTEM ("$CP -r $packagedir/* $DEST/doc/$whichdocformat/$package");
+  if (! $ctl || $ctl ne "nocopytodoc") {
+    # copy everything to the doc directory
+    # and work in there.
+    &SYSTEM ("$CP -r $packagedir/* $DEST/doc/$whichdocformat/$package");
+  }
+  print "setup($ctl) done.\n";
 }
 
 sub donormal {
@@ -5017,6 +5025,8 @@ sub donormal {
    # Delete empty directories; assume GNU find, to make it easy.
    print "\t DONORMAL removing empty directories from dest: $DEST\n";
    &SYSTEM ("find $DEST -type d -empty -delete -print");
+   
+   print "donormal($ctrl) done.\n";
 }
 
 # Look in global @filenames for THISPATT to run .ins files.
@@ -5024,6 +5034,14 @@ sub donormal {
 sub runins {
   my ($thispatt) = @_;
   print "\t RUNINS $thispatt\n";
+  $insdir = $specialinsdir{$package};
+  if ($insdir) {
+    delete $specialinsdir{$package}; # don't loop
+    &runins_subdir ($insdir);
+    print "\t RUNINS returning after subdir\n";
+    return;
+  }
+  
   # @filenames must be only in the current directory, not subdirs.
   for (grep (/$thispatt/, @filenames)) {
     # do not infinite loop on docstrip "output directory", e.g., fltpoint.
@@ -5032,9 +5050,8 @@ sub runins {
     &runjob ("$invoke_insrunner $_");
 
     # bbold.dtx generates bbold.ins, and then does "low level hacks" to
-    # run the .ins itself. mathfont.dtx and gridset.dtx generate
-    # .ins files to no purpose (and they don't work). We don't want to
-    # do anything in these cases.
+    # run the .ins itself. mathfont.dtx, etc., generate .ins files to no
+    # purpose (and they don't work). Do nothing in these cases.
     next if $package =~ /^(bbold|mathfont|gridset|tabular2)$/;
 
     # in the case of fullblck (et al.), the .dtx creates the .ins (so the
@@ -5058,17 +5075,19 @@ sub runins {
 
 # Sometimes we want to runins in a subdir, which means cd SUBDIR,	
 # dynamically redefining @filenames, doing the call, doing the
-# installation of any newly-generated files, and cd ..; fun.
+# installation of any newly-generated files, and cd back; fun.
+# 
 sub runins_subdir {
   my ($subdir) = @_;
   print "\t RUNINS_SUBDIR $subdir\n";
+  chomp (my $prevdir = `pwd`);
   &xchdir ($subdir);
   {
     local @filenames = glob ("*");  # dynamic redef for runins call.
     &runins ($inspatt);
     &dotex ();
   } # end block to restore @filenames
-  &xchdir ("..");
+  &xchdir ($prevdir);
   print "\t RUNINS_SUBDIR done (in $subdir)\n";
 }
 
