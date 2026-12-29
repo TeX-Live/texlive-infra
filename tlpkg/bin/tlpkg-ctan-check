@@ -542,7 +542,7 @@ my @TLP_working = qw(
     l3kernel l3kernel-dev l3packages l3sys-query
     labbook labels labels4easylist labelschanged
     labyrinth ladder lambda-lists lambdax langcode langnames
-    langsci langsci-avm
+    langsci langsci-avm langselect
     lapdf lastbib lastpackage lastpage
     latex latex-amsmath-dev latex-base-dev
     latex-brochure
