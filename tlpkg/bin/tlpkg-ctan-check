@@ -44,7 +44,7 @@ my @TLP_working = qw(
     amsldoc-it amsldoc-vn
     amsmath amsmath-it amsrefs amstex amsthdoc-it
     andika annee-scolaire anima animate animategif annotate annotate-equations
-    anonchap anonymous-acm anonymouspro answers
+    anonchap anonymous-acm anonymouspro ansiterm answers
     antanilipsum antique-spanish-units antiqua antomega antt anufinalexam
     anyfontsize anysize
     aobs-tikz aomart apa apa6 apa6e apa7

@@ -1710,6 +1710,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
 
 %prehook = (
  'a2ping'		=> '&PREHOOK_a2ping',
+ 'ansiterm'		=> '&PREHOOK_flatten1',
  'apa6'                 => '&PREHOOK_apa6',
  'apa7'                 => '&PREHOOK_apa7',
  'arabtex-granada'	=> '&PREHOOK_arabtex_granada',
@@ -2272,7 +2273,14 @@ $standardtex_base
    = '(\.(.bx|4ht|cls|clo|cmap|(code|lib)\.tex'
     . '|def|dfu|fd|fontspec|ini|ldf|opm|sty|trsl)'
     . '|^lbx|.*[^c]\.cfg)$'; # not ltxdoc.cfg
-$standardtex = "($standardtex_base" . '|(?<!build)\.lua$)'; # never build.lua
+
+# never include build.lua or verapdf-baseline.lua in the runtime,
+# via the (?<!...) negative lookbehind. The (?:...) is a non-capturing
+# group, since otherwise negative lookbehind with a variable-length
+# pattern generates a warning.
+# 
+$standardtex = "($standardtex_base"
+               . '|(?<!(?:build|verapdf-baseline))\.lua$)';
 $standardtex_py = "($standardtex_base" . '|\.py$)'; # next time we need .py
 $standardtex_py = $standardtex_py; # avoid useless warning until then
 #
@@ -3542,6 +3550,7 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'actuarialsymbol' => 'pdflatex-preserve-pdf',# requires interaction
  'aliascnt'	=> 'etex',
  'aligned-overset' => 'tex',
+ 'ansiterm'	=> 'etex',
  'antomega'     => 'latex',  # requires interaction
  'apa6e'        => 'latex',  # requires interaction
  'apa7'		=> 'etex',
