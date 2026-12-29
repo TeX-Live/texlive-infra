@@ -729,7 +729,7 @@ my @TLP_working = qw(
     opencolor openglyph openmoji open-everyday-symbols opensans oplotsymbl
     opteng optex optexcount optidef optikz optional options
     orbitals orcidlink ordinalpt orientation orkhun
-    oscola oststud oswald ot-tableau othello othelloboard
+    oscola osgstyler oststud oswald ot-tableau othello othelloboard
     ou-tma oubraces oup-authoring-template
     outerhbox outilsgeomtikz outline outliner outlines outlining outoruby
     overarrows overlays overlock overpic
@@ -889,7 +889,8 @@ my @TLP_working = qw(
     sdaps sdrt sduthesis
     se2thesis seasonalletters seatingchart
     secdot secnum secretx section sectionbox sectionbreak sectsty seealso
-    selectp selinput selnolig semantex semantic semantic-markup semaphor
+    selectp selinput selnolig
+    semantex semantic semantic-markup semaphor semcat
     semesterplanner semesterplannerlua seminar semioneside semproc semtex
     sepfootnotes sepnum seqcalc seqsplit
     serbian-apostrophe serbian-date-lat serbian-def-cyr serbian-lig
@@ -952,7 +953,8 @@ my @TLP_working = qw(
     tabriz-thesis tabstackengine tabto-generic tabto-ltx
     tabu tabular2 tabularray-abnt tabularborder tabularray tabularcalc
     tabularew tabularht
-    tabulary tabvar tagging tagpair tagpdf talk talkpal talos tamefloats
+    tabulary tabvar tagdirtree tagging tagpair tagpdf
+    talk talkpal talos tamefloats
     tamethebeast tamu-talk tango tangocolors tangramtikz tap tapir tasks
     tblnotes tblr-extras tcbnestbreak tcbpagefootnote
     tcldoc tcolorbox tdclock tds tdsfrmath

@@ -1764,6 +1764,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'nwejm'		=> '&PREHOOK_flatten1',
  'optex'		=> '&PREHOOK_optex',
  'optexcount'		=> '&PREHOOK_optexcount',
+ 'osgstyler'		=> '&PREHOOK_flatten1',
  'pgfornament'		=> '&PREHOOK_flatten1',
  'pdfjam'		=> '&PREHOOK_flatten1',
  'phonetic'		=> '&PREHOOK_flatten1',
@@ -1774,10 +1775,13 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'pmx'			=> '&PREHOOK_pmx',
  'prosper'              => '&PREHOOK_prosper',
  'runtexfile'		=> '&PREHOOK_flatten1',
+ 'semcat'		=> '&PREHOOK_flatten1',
  'skb'                  => '&PREHOOK_flatten1',
  'spectralsequences'	=> '&PREHOOK_spectralsequences',
  'suftesi'              => '&PREHOOK_suftesi',
  'stix'                 => '&PREHOOK_stix',
+ 'tagdirtree'		=> '&PREHOOK_flatten1',
+ 'tagpax'		=> '&PREHOOK_flatten1',
  'texchanges'		=> '&PREHOOK_texchanges',
  'texdraw'              => '&PREHOOK_texdraw',
  'texfot'               => '&PREHOOK_texfot',
@@ -2275,13 +2279,13 @@ $standardtex_base
     . '|def|dfu|fd|fontspec|ini|ldf|opm|sty|trsl)'
     . '|^lbx|.*[^c]\.cfg)$'; # not ltxdoc.cfg
 
-# never include build.lua or verapdf-baseline.lua in the runtime,
+# never include build.lua, verapdf-baseline.lua, etc., in the runtime,
 # via the (?<!...) negative lookbehind. The (?:...) is a non-capturing
 # group, since otherwise negative lookbehind with a variable-length
 # pattern generates a warning.
 # 
 $standardtex = "($standardtex_base"
-               . '|(?<!(?:build|verapdf-baseline))\.lua$)';
+               . '|(?<!(?:build|verapdf-baseline|config-core))\.lua$)';
 $standardtex_py = "($standardtex_base" . '|\.py$)'; # next time we need .py
 $standardtex_py = $standardtex_py; # avoid useless warning until then
 #
@@ -3720,6 +3724,7 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'nwafuthesis'	=> 'xetex',
  'nwejm'	=> 'tex',
  'nomentbl'     => 'latex -translate-file=empty.tcx',   # no 8-bit
+ 'osgstyler'	=> 'etex',
  'outoruby'	=> 'etex-answer-y',
  'pbsheet'      => 'latex',  # requires interaction
  'pdflscape'	=> 'etex',
@@ -3755,6 +3760,7 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'scrwfile'	=> 'etex',
  'seatingchart'	=> 'etex-answer-y',
  'secnum'	=> 'etex-answer-y',
+ 'semcat'	=> 'etex',
  'setspaceenhanced' => 'etex-answer-y',
  'silence'      => 'latex -translate-file=empty.tcx',   # no 8-bit
  'sillypage'	=> 'etex',
@@ -3769,6 +3775,8 @@ my $core_latex = "$Master/texmf-dist/tex/latex";
  'tablefootnote'=> 'etex',
  'tabular2'	=> 'pdflatex-preserve-pdf --engine xelatex',
  'tabularht'	=> 'etex',
+ 'tagdirtree'	=> 'etex',
+ 'tagpax'	=> 'etex',
  'teubner'      => 'latex',  # interaction
  'telprint'	=> 'tex',
  'termlist'     => 'tex',    # interaction for .pl
