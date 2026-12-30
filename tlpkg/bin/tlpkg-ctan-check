@@ -381,7 +381,8 @@ my @TLP_working = qw(
     fc fcavtex fcltxdoc fcolumn fddiagram fdsymbol fduthesis featpost fei
     fenetrecas fenixpar
     fetamont fetchcls
-    feupphdteses fewerfloatpages feyn feynmangraphz feynmf feynmp-auto
+    feupphdteses fewerfloatpages feyn feyndrawgram
+    feynmangraphz feynmf feynmp-auto
     ffcode ffslides fge fgruler fhj-script
     fifinddo-info fifo-stack
     fig4latex figbas figbib figchild figflow figput figsize figureversions
@@ -395,7 +396,7 @@ my @TLP_working = qw(
     fjodor
     flabels flacards flagderiv flashcards flashmovie flexipage flipbook flippdf
     float floatbytocbasic floatflt floatrow floatrowbytocbasic
-    florilegium flowchart flowfram fltpoint
+    florilegium flowchart flowfram fltpoint fluentemoji
     fmp fmtcount
     fn2end fnbreak fncychap fncylab fnpara fnpct fnspe fntproof fnumprint
     fodot foekfont foilhtml folarrow foliono fonetika

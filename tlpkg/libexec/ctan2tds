@@ -1899,6 +1899,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'fadingimage'		=> '&POST_onelevel',
  'fenetrecas'		=> '&POST_onelevel',
  'fixme'		=> '&POSTfixme',
+ 'fluentui-emoji'	=> '&POST_onelevel', 
  'font-change-xetex'	=> '&POSTfont_change_xetex',
  'fontawesomescaled'	=> '&POST_onelevel',
  'fontsetup'		=> '&POST_onelevel',
