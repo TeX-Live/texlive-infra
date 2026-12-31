@@ -186,7 +186,7 @@ my @TLP_working = qw(
     cancel
     canoniclayout cantarell
     capt-of captcont captdef caption
-    carbohydrates cardgame carlisle carlito carolmin-ps
+    carbohydrates cardgame carlisle carlito carnaticnotation carolmin-ps
     carom-billiards cartonaugh
     cascade cascadia-code cascadiamono-otf cascadilla cases casyl
     catchfile catchfilebetweentags catcodes catechis
@@ -996,7 +996,7 @@ my @TLP_working = qw(
     tikz-among-us tikz-bagua tikz-bayesnet tikz-bbox tikz-bpmn
     tikz-catan tikz-cd tikz-chemlab tikz-cookingsymbols
     tikz-decofonts tikz-dependency tikz-dimline tikz-ext
-    tikz-feynhand tikz-feynman tikz-imagelabels tikz-inet
+    tikz-feynhand tikz-feynman tikz-idef0 tikz-imagelabels tikz-inet
     tikz-kalender tikz-karnaugh tikz-ladder tikz-lake-fig tikz-layers
     tikz-mirror-lens tikz-nef tikz-network tikz-nfold tikz-opm tikz-optics
     tikz-osci tikz-page tikz-palattice tikz-planets tikz-qtree
