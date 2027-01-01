@@ -606,12 +606,15 @@ my @TLP_working = qw(
     lttalk-theme-tuc-2019 lttalk-themeengine
     ltx-talk ltxcmds ltxdockit ltxfileinfo ltxguidex ltximg
     ltxkeys ltxmisc ltxnew ltxtools
-    lua-alt-getopt lua-calendrica lua-check-hyphen lua-cldr-langtag
+    lua-alt-getopt lua-calendrica lua-check-hyphen
+    lua-cldr-dates lua-cldr-langtag lua-cldr-numbers lua-cldr-plurals
+    lua-cldr-transforms
     lua-font-config
-    lua-list-hyphen lua-otf-translit
+    lua-list-hyphen lua-numeralsystems lua-otf-translit
     lua-physical lua-placeholders
     lua-regression lua-tikz3dtools lua-tinyyaml lua-typo lua-uca lua-ul
-    lua-uni-algos lua-unichardb lua-unicode-math
+    lua-uni-algos lua-unicasemap lua-unichardb lua-unicodeset lua-unicode-math
+    lua-unilinebreaks lua-uninormalforms lua-unisegmentation
     lua-visual-debug lua-widow-control
     luaaddplot luaalignstate
     luabibentry luabidi luabreakurl
