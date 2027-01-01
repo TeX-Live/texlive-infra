@@ -275,7 +275,7 @@ my @TLP_working = qw(
     css-colors cssyntax cstex csthm cstypo csvmerge csvsimple
     ctan-o-mat ctan_chk ctanbib ctanify ctanupload
     ctable ctablestack ctex ctex-faq
-    cubedraw culmus cuprum cursolatex cuisine
+    cubedraw culmus culmus-type1 cuprum cursolatex cuisine
     currency currfile curriculum-vitae currvita curve curve2e curves
     custom-bib customdice customenvs cutwin
     cv cv4tw cvcitations cvss cweb-latex
@@ -453,7 +453,8 @@ my @TLP_working = qw(
     grafcet grant
     graph35 graphbox graphicnovel graphics
     graphics-cfg graphics-def graphics-pln
-    graphicx-psmin graphicscache graphicxbox graphicxpdf graphicxpsd
+    graphicx-psmin graphicscache graphicstencil
+    graphicxbox graphicxpdf graphicxpsd
     graph-theory-symbol graphpaper graphviz gratzer-color-scheme grayhints
     greek-fontenc greek-inputenc
     greekdates greektex greektonoi greenpoint gregoriotex

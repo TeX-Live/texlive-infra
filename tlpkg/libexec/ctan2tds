@@ -448,6 +448,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'ctantools',   "die 'skipping, should not usurp the cmd name ctan'",
  'ctib',        "&MAKEflatten",
  'culmus',	"&MAKEflatten",
+ 'culmus-type1',"&MAKEflatten",
  'cuprum',      "&MAKEflatten",
  'cursor',      "die 'skipping, no known license, very old and small'",
  'customenvs',  "&MAKEflatten",
@@ -2627,7 +2628,7 @@ $standardtex_py = $standardtex_py; # avoid useless warning until then
  'magyar',      'NULL',  # do not install in runtime, conflicts with babel
  'mahjong',	'tiles|' . $standardtex,
  'mahjong-tiles','tiles$|' . $standardtex, # not -tiles.{dtx,ins}
- 'mahjongkit',	'mahjongkit-.*pdf|mahjongkit.sty', # not mahjongkitdoc.sty
+ 'mahjongkit',	'mahjongkit-(tile|face|sticks|aux).*pdf|mahjongkit.sty', # not mahjongkitdoc.sty, etc.
  'make4ht',	'NULL',  # all in scripts
  'makelabels',	'\.lco|' . $standardtex,
  'mandi',	'\.sty',	# not .py
