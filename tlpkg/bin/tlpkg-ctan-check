@@ -602,7 +602,7 @@ my @TLP_working = qw(
     lshort-vietnamese
     lstaddons lstbayes lstfiracode
     lt3graph lt3luabridge lt3matrix lt3rawobjects
-    ltablex ltabptch ltb2bib ltmermaid ltsaskaita
+    ltablex ltabptch ltb2bib ltmermaid
     lttalk-theme-tuc-2019 lttalk-themeengine
     ltx-talk ltxcmds ltxdockit ltxfileinfo ltxguidex ltximg
     ltxkeys ltxmisc ltxnew ltxtools
@@ -1077,7 +1077,7 @@ my @TLP_working = qw(
     ut-thesis utbmciad-report utexasthesis
     utf8add utf8mex utfsym uvaletter uvlhighlight
     uwa-colours uwa-letterhead uwa-pcf uwa-pif uwmslide uwthesis
-  vak vancouver vardadieniai variablelm variations varindex varisize
+  vak vancouver variablelm variations varindex varisize
     varsfromjobname varvar varwidth vaucanson-g vazirmatn vcell vdmlisting
     vectorlogos velthuis venn venndiagram venturisadf
     verbasef verbatimbox verbatimcopy verbdef
