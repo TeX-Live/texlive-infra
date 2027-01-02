@@ -836,7 +836,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'latex-essential',     "die 'skipping, nonfree'",
  'latex-firstaid',      "die 'skipping, use firstaid'",
  'latex-fonts',         "&MAKEflatten",
- 'latex-formatter',	"die 'skipping, skipping, rust compilation + bad program name'",
+ 'latex-formatter',	"die 'skipping, rust compilation + bad program name'",
  'latex-graphics',	"die 'skipping, use graphics'",
  'latex-help-texinfo',  "die 'skipping, use latex2e-help-texinfo'",
  'latex-indexer',  	"die 'skipping, Java, no wrapper'",
@@ -2008,6 +2008,7 @@ chomp (my $ctan_root = `tlpkginfo --ctan-root`);
  'openglyph'		=> '&POSTopenglyph',
  'openmoji'		=> '&POST_onelevel',
  'optex'		=> '&POSToptex',
+ 'osglecture'		=> '&POSTosglecture',
  'outilsgeomtikz'	=> '&POST_onelevel',
  'pagelayout'		=> '&POSTpagelayout',
  'panneauxroute'	=> '&POST_onelevel',
@@ -3536,7 +3537,7 @@ sub specialins {
 
   if (exists $specialins{$package}) {
     # sanity check
-    warn "\t SPECIALINS called for $package, "
+    warn "\tSPECIALINS called for $package, "
          . "but have specialins=$specialins{$package}\n";
     return "";
   }
@@ -3546,13 +3547,13 @@ sub specialins {
 
   my @ins = `find $raw_dir -regex ".*$standardins" -type f -print`;
   if (@ins) {
-    print "\t SPECIALINS found normal ins: @ins";
+    print "\tSPECIALINS found normal ins: @ins";
     return "";
   }
 
   my @dtx = `find $raw_dir -regex '.*\\.dtx\$' -type f -print`;
   if (@dtx) {
-    print "\t SPECIALINS no .ins, but found .dtx: @dtx";
+    print "\tSPECIALINS no .ins, but found .dtx: @dtx";
     return '\.dtx$';
   }
 
@@ -3562,6 +3563,7 @@ sub specialins {
 
 # sometimes the ins/dtx to run are in a subdir.
 %specialinsdir = (
+  'osglecture'	=> 'osglecture',
   'tagpax'	=> 'source',
 );
 
@@ -4115,14 +4117,16 @@ $standardttf = '\.ttf|\.TTC';
 
 
 # For these packages, we distribute pre-made binaries via POST routines,
-# instead of building them ourselves in the Build tree.
-# Each is different in its own way.
+# instead of building them ourselves in the Build tree. Or, we have to
+# install a script that can't easily be found in the normal way
+# (osglecture->osgdocmk). Each of these is different in its own way.
 %specialbinaries = (
   "biber"	=> 1,
   "context"	=> 1,
   "hyph-utf8"	=> 1,
   "mptopdf"	=> 1,
   "musixtnt"	=> 1,
+  "osglecture"	=> 1,
   "tenkana"	=> 1,
 );
 
@@ -4600,11 +4604,11 @@ for (@ARGV) { # we don't actually support multiple packages in one run
   if ($specialscripts_bin{$package} || $specialbinaries{$package}) {
     $BUILDDEST = "$COOKED_PKG/Build/source";
     $TOPDEST = "$COOKED_PKG/Master";
-    print "\t (main) have bin, so BUILDDEST=$BUILDDEST and TOPDEST=$TOPDEST\n";
+    print "\t(main) have bin, so BUILDDEST=$BUILDDEST and TOPDEST=$TOPDEST\n";
   } else {
     $BUILDDEST = "no-builddest-should-be-needed";
     $TOPDEST = $COOKED_PKG;         # that is, Master
-    print "\t (main) no bin, so TOPDEST=$COOKED_PKG\n";
+    print "\t(main) no bin, so TOPDEST=$COOKED_PKG\n";
   }
 
   $DEST_TREE = $specialdest{$package} || $standarddest; # usually texmf-dist
@@ -4654,7 +4658,7 @@ for (@ARGV) { # we don't actually support multiple packages in one run
 sub sanitize_file_names {
   my ($dir) = @_;
 
-  print "\t sanitize_file_names($dir)\n";
+  print "\tsanitize_file_names($dir)\n";
   # -0 in case of spaces or other chars in filenames, which would be
   # parsed into words by the shell otherwise, cause trouble with svn, etc.
   if (-d $dir) {
@@ -4665,7 +4669,7 @@ sub sanitize_file_names {
   } else {
     die "$0:sanitize_file_names: not a directory, goodbye: $dir\n";
   }
-  print "\t sanitize_file_names($dir) done.\n";
+  print "\tsanitize_file_names($dir) done.\n";
 }
 
 
@@ -4731,7 +4735,7 @@ sub set_dir_defaults {
     $guess = "$standarddocfmt for fmt/docfmt/srcfmt (babel)";
   }
 
-  print "\t guessing $guess (based on CTAN: $ctan_dir)\n" if $guess;
+  print "\tguessing $guess (based on CTAN: $ctan_dir)\n" if $guess;
 }
 
 
@@ -4740,7 +4744,7 @@ sub xchdir {
   my ($dir) = @_;
   chdir ($dir) || die "chdir($dir) failed: $!";
   my $pwd = getcwd ();
-  print "\t CHDIR $dir (now $pwd)\n";
+  print "\tCHDIR $dir (now $pwd)\n";
 }
 
 sub xmkdir {
@@ -4779,9 +4783,9 @@ sub rename_with_mkdir {
 sub SYSTEM {
  my ($job) = @_;
  if ($opt_test) {
-   print "\t SYSTEM $job # test\n";
+   print "\tSYSTEM $job # test\n";
  } else {
-   print "\t SYSTEM $job\n";
+   print "\tSYSTEM $job\n";
    system ($job);
  }
 }
@@ -4791,7 +4795,7 @@ sub SYSTEM {
 sub xsystem {
   my ($cmd) = @_;
 
-  print "\t XSYSTEM $cmd\n";
+  print "\tXSYSTEM $cmd\n";
 
   unless ($opt_test) {
     my $ret = system ($cmd);
@@ -4829,10 +4833,10 @@ sub preserve_man_pages {
 sub run_prehook {
   my $prehook = $prehook{$package};
   if ($prehook) {
-    print "\t PREHOOK: running $prehook in " . `pwd`;
+    print "\tPREHOOK: running $prehook in " . `pwd`;
     eval $prehook;
     die "$package failed in $prehook: $@" if $@;
-    print "\t PREHOOK: finished $prehook\n";
+    print "\tPREHOOK: finished $prehook\n";
   }
 }
 
@@ -4845,7 +4849,7 @@ sub MAKEcopy {
   my $pdir = $packagedir;
 
   chomp (my $abspackagedir = `cd $pdir && pwd`);
-  print "\t COPY from $abspackagedir to $dest\n";
+  print "\tCOPY from $abspackagedir to $dest\n";
 
   &xchdir ($pdir);
   &SYSTEM ("mkdir -p $dest");
@@ -4923,10 +4927,10 @@ sub MAKEcopy {
 sub do_posthook {
   my $posthook = $posthook{$package};
   if ($posthook) {
-    print "\t POSTHOOK running $posthook\n";
+    print "\tPOSTHOOK running $posthook\n";
     eval ($posthook);
     die "$package failed in $posthook: $@" if $@;
-    print "\t POSTHOOK done with $posthook\n";
+    print "\tPOSTHOOK done with $posthook\n";
   }
 }
 
@@ -5033,7 +5037,7 @@ sub donormal {
    &do_posthook ();
 
    # Delete empty directories; assume GNU find, to make it easy.
-   print "\t DONORMAL removing empty directories from dest: $DEST\n";
+   print "\tDONORMAL removing empty directories from dest: $DEST\n";
    &SYSTEM ("find $DEST -type d -empty -delete -print");
    
    print "donormal($ctrl) done.\n";
@@ -5043,12 +5047,12 @@ sub donormal {
 # 
 sub runins {
   my ($thispatt) = @_;
-  print "\t RUNINS $thispatt\n";
+  print "\tRUNINS $thispatt\n";
   $insdir = $specialinsdir{$package};
   if ($insdir) {
     delete $specialinsdir{$package}; # don't loop
     &runins_subdir ($insdir);
-    print "\t RUNINS returning after subdir\n";
+    print "\tRUNINS returning after subdir\n";
     return;
   }
   
@@ -5089,7 +5093,7 @@ sub runins {
 # 
 sub runins_subdir {
   my ($subdir) = @_;
-  print "\t RUNINS_SUBDIR $subdir\n";
+  print "\tRUNINS_SUBDIR $subdir\n";
   chomp (my $prevdir = `pwd`);
   &xchdir ($subdir);
   {
@@ -5098,7 +5102,7 @@ sub runins_subdir {
     &dotex ();
   } # end block to restore @filenames
   &xchdir ($prevdir);
-  print "\t RUNINS_SUBDIR done (in $subdir)\n";
+  print "\tRUNINS_SUBDIR done (in $subdir)\n";
 }
 
 # Install files into DESTDIR matching THISPATT.
@@ -5110,7 +5114,7 @@ sub install {
   my @files = grep (/$thispatt/, @filenames);  # ugh, @filenames global
   return unless @files;  # avoid lots of useless output
 
-  print "\t INSTALL $thispatt to $destdir\n";
+  print "\tINSTALL $thispatt to $destdir\n";
   &xmkdir ($destdir) unless -d $destdir;
 
   for my $file (@files) {
@@ -5137,7 +5141,7 @@ sub dodvi {
 # move the runtime files
 sub dotex {
   my $texpatt = $specialtex{$package} || $standardtex;
-  print "\t DOTEX $texpatt\n";
+  print "\tDOTEX $texpatt\n";
   &install("$DEST/tex/$whichformat/$package", $texpatt);
 }
 
@@ -5145,13 +5149,13 @@ sub dotex {
 sub domakeindex {
    $makeindexpatt = $specialmakeindex{$package};
    if ($makeindexpatt eq "") { $makeindexpatt=$standardmakeindex; }
-   print "\t DOMAKEINDEX $makeindexpatt\n";
+   print "\tDOMAKEINDEX $makeindexpatt\n";
    &install("$DEST/makeindex/$package",$makeindexpatt);
 }
 
 # BibTeX style files:
 sub dobst {
-   print "\t DOBST\n";
+   print "\tDOBST\n";
    $csfpatt = $specialcsf{$package};
    if ($csfpatt eq "") { $csfpatt=$standardcsf; }
    &install("$DEST/bibtex/csf/$package",$csfpatt);
@@ -5163,21 +5167,21 @@ sub dobst {
 # simple MF files, e.g., if specialfoundry eq "metafont".
 sub dosimplemf {
    my $mfpatt = $specialmf{$package} || $standardmf;
-   print "\t DOSIMPLEMF $mfpatt\n";
+   print "\tDOSIMPLEMF $mfpatt\n";
    &install ("$DEST/metafont/$package", $mfpatt);
 }
 
 # MetaPost files:
 sub domp {
    $mppatt = $specialmp{$package} || $standardmp;
-   print "\t DOMP $mppatt\n";
+   print "\tDOMP $mppatt\n";
    &install("$DEST/metapost/$package", $mppatt);
 }
 
 # BibTeX bibliography files:
 sub dobib {
   $bibpatt = $specialbib{$package} || $standardbib;
-  print "\t DOBIB $bibpatt\n";
+  print "\tDOBIB $bibpatt\n";
   &install("$DEST/bibtex/bib/$package", $bibpatt);
 }
 
@@ -5186,13 +5190,13 @@ sub dosource {
   $sourceformat = $specialsourcefmt{$package} || $standardsourcefmt;
   # default to using specialdocfmt, as we do in setup?
   $sourcepatt = $specialsource{$package} || $standardsource;
-  print "\t DOSOURCE $sourcepatt\n";
+  print "\tDOSOURCE $sourcepatt\n";
   &install("$DEST/source/$sourceformat/$package", $sourcepatt);
 }
 
 # omega files:
 sub doomega {
-   print "\t DOOMEGA\n";
+   print "\tDOOMEGA\n";
    $ovfpatt = $specialovf{$package};
    if ($ovfpatt eq "") { $ovfpatt=$standardovf; }
    &install("$DEST/fonts/ovf/public/$package",$ovfpatt);
@@ -5212,7 +5216,7 @@ sub doomega {
 
 # the dvips and font mapping files:
 sub dotype1{
-   print "\t DOTYPE1\n";
+   print "\tDOTYPE1\n";
    my $encpatt = $specialenc{$package} || $standardenc;
    &install("$DEST/fonts/enc/dvips/$package", $encpatt);
 
@@ -5250,16 +5254,18 @@ sub dotype1{
 
 
 # scripts.  Make them executable even if it isn't always necessary.
+# 
 # Build/source/tex/texlive/linked_scripts/Makefile.am installs symlinks
 # in the bin directories where needed.  That Makefile is independently
 # maintained, and needs to be updated by hand when new user-visible scripts
 # are added.  We add/update the script itself under linked_scripts.
-# We also make the symlinks/w32-wrapper-copy in Master/bin.
+# 
+# We also make the symlinks and w32-wrapper-copy in Master/bin/*.
 #
 sub doscripts {
-  print "\t DOSCRIPTS\n";
   my $pwd = getcwd();
   my $scriptsdir = "$DEST/scripts/$package";
+  print "\tDOSCRIPTS ($pwd -> $scriptsdir)\n";
 
   # in the .tds.zip case, we will already be in the scripts dir
   # and they will already be installed, ipso facto.
@@ -5297,6 +5303,17 @@ sub doscripts {
 
   # List of scripts we just copied in for installing in the bindirs.
   return unless @scripts;
+  bindirs_link (@scripts);
+}
+
+# Make a symlink (wrapper copy for Windows) for each of SCRIPTS into the
+# $DEST/scripts/$packagedir. Various special cases. Called from
+# doscripts, etc.
+# 
+sub bindirs_link {
+  my (@scripts) = @_;
+
+  my $scriptsdir = "$DEST/scripts/$package";
 
   # If not already present, create the platform-specific bindir entries.
   #
@@ -5430,18 +5447,24 @@ sub doscripts {
   }
 }
 
-# Called from doscripts: Update copy of EXEC under
-# # Build/.../linked_scripts. If second arg INTERMEDIATE_DIRS is given
-# (used to be done by ConTeXt), that path is appended under
-# linked_scripts/. In any case, just the basename of EXEC is used in the
-# destination, and the full EXEC, whatever it is, is used for the source
-# of the copy.
+# Update copy of EXEC under Build/.../linked_scripts. If second arg
+# INTERMEDIATE_DIRS is given (used to be done by ConTeXt), that path is
+# appended under linked_scripts/. In any case, just the basename of EXEC
+# is used in the symlink destination (= the bin/*/ subdir), and the full
+# EXEC, whatever it is, is used for the source of the copy.
+# Called from doscripts, etc.
 #
 sub build_scripts_copy {
   my ($exec,$intermediate_dirs) = @_;
+  print "\tbuild_scripts_copy($exec";
 
   # prepend / to INTERMEDIATE_DIRS if given.
-  $intermediate_dirs = ($intermediate_dirs ? "/$intermediate_dirs" : "");
+  if ($intermediate_dirs) {
+    $intermediate_dirs = "/$intermediate_dirs"
+      if $intermediate_dirs !~ m,^/,;
+    print ",$intermediate_dirs";
+  }
+  print ")\n";
 
   my $build_tldir = "texk/texlive";
   my $build_scriptsdir = "$build_tldir/linked_scripts";
@@ -5474,6 +5497,7 @@ sub build_scripts_copy {
       print "*** $build_subdir/$exec_basename not in $scripts_lst\n";
     }
   }
+  print "\tbuild_scripts_copy($exec) done\n";
 }
 
 
@@ -5485,7 +5509,7 @@ sub build_scripts_copy {
 sub doinfos {
    my $infopatt = $specialinfos{$package};
    return unless $infopatt;
-   print "\t DOINFOS $infopatt\n";
+   print "\tDOINFOS $infopatt\n";
    &install ("$TOPDEST/texmf-dist/doc/info/", $infopatt);
 }
 
@@ -5495,7 +5519,7 @@ sub doinfos {
 sub dotexinfos {
   my $texipatt = $specialtexinfos{$package};
   return unless $texipatt;
-  print "\t DOTEXINFOS $texipatt\n";
+  print "\tDOTEXINFOS $texipatt\n";
 
   local *DOT;
   opendir (DOT, ".") || die "opendir(.) failed: $! in " . `pwd`;
@@ -5520,7 +5544,7 @@ sub dotexinfos {
 sub domans {
   my $manpatt = $specialmans{$package};
   return unless $manpatt;
-  print "\t DOMANS $manpatt\n";
+  print "\tDOMANS $manpatt\n";
   &install ("$TOPDEST/texmf-dist/doc/man/man1/", $manpatt);
   &tl_man_to_pdf ();  # make pdfs for them
 }
@@ -5576,18 +5600,18 @@ sub domf {
   # don't use $mfpatt since that's only the tfm-able mf files; just
   # install all the .mf files.
   my $mf_inst_patt = $specialmfinstall{$package} || $standardmfinstall;
-  print "\t DOMF for package $package ($mf_inst_patt)\n";
+  print "\tDOMF for package $package ($mf_inst_patt)\n";
   &install ($mfdir, $mf_inst_patt);
 }
 
 sub runmf {
   my ($mfpatt) = @_;
-  print "\t RUNMF for package $package ($mfpatt)\n";
-  print "\t   against filenames: @filenames\n";
+  print "\tRUNMF for package $package ($mfpatt)\n";
+  print "\t  against filenames: @filenames\n";
   for my $file (grep (/$mfpatt/, @filenames)) {
     ($FileBase,$Filepath,$Filesuffix) = fileparse ($file, "\.[A-z]*");
     if (! -e "$FileBase.tfm") {
-      print "\t\t Make TFM from $file\n";
+      print "\t\tMake TFM from $file\n";
       &runjob ("mktextfm --destdir=`pwd` $FileBase.tfm");
       &SYSTEM ("$RM *pk");  # not worth the space
     }
@@ -5602,13 +5626,13 @@ sub rundvi {
        else { $TEX=$whichformat; }
    }
    if ($TEX eq "generic") { $TEX="pdflatex"; }
-   print "\t MAKEDVI $thispatt using $TEX (@filenames)\n";
+   print "\tMAKEDVI $thispatt using $TEX (@filenames)\n";
    for (grep(/$thispatt/,@filenames)) {
      ($FileBase,$Filepath,$Filesuffix) = fileparse($_,"\.[A-z]*");
      print "found $FileBase\n";
       if (-r "$FileBase.drv" && $Filesuffix eq ".dtx" )
           { $Filesuffix=".drv" ; }
-      print "\t DOC: run $TEX on $FileBase$Filesuffix\n";
+      print "\tDOC: run $TEX on $FileBase$Filesuffix\n";
       open(TMP,">$FileBase.aux");
       close(TMP);
       &runjob("TEXMFLOCAL=. $TEX '\\nonstopmode\\input $FileBase$Filesuffix'");
@@ -5623,7 +5647,7 @@ sub rundvi {
       }
       &runjob("$TEX '\\nonstopmode\\input $FileBase$Filesuffix'");
    }
-   print "\t MAKEDVI done\n";
+   print "\tMAKEDVI done\n";
 }
 
 # run a &SYSTEM job, and append stderr output to log file
@@ -5699,7 +5723,7 @@ sub killfiles {
    for (grep (/$killpatt/, readdir (DOT))) {
      next if /^\.\.?$/; # don't bother trying to unlink . or ..
      if (unlink ($_)) {
-       print "\t Removing $_\n";
+       print "\tRemoving $_\n";
        push (@delfiles, $_);
      } else {
        warn "unlink($_) failed: $!";
@@ -5708,7 +5732,7 @@ sub killfiles {
    for (grep (/\.ps$/, @filenames)) {
      (my $pdf = $_) =~ s/ps$/pdf/;
      next unless grep (/$pdf/, @filenames);
-     print "\t Removing ps $_ (since have $pdf)\n";
+     print "\tRemoving ps $_ (since have $pdf)\n";
      unlink ($_) && push (@delfiles, $_);
    }
 
@@ -5724,9 +5748,11 @@ sub killfiles {
 
 # rebuild list of input files, e.g., after flattening
 sub buildfilelist {
-  print "doing buildfilelist()...\n";
+  my $pwd = `pwd`;
+  print "\tbuildfilelist in $pwd: ";
   opendir (DIR ,'.') || die "opendir(.) failed: $!";
   @filenames = grep (!/^\.\.?$/, readdir (DIR));
+  print "@filenames\n";
   closedir (DIR);
 }
 
@@ -5734,7 +5760,7 @@ sub runfonts {
    $Foundry = $specialfoundry{$package} || $standardfoundry;
    for (grep(/\.vf$/, @filenames)) {
       $needdir=1;
-      print "\t\t install VF $_\n";
+      print "\t\tinstall VF $_\n";
 ($FileBase,$Filepath,$Filesuffix) = fileparse($_,"\.[A-z]*");
       if ($needdir) {
          &SYSTEM("mkdir -p $DEST/fonts/vf/$Foundry/$package");
@@ -5744,7 +5770,7 @@ sub runfonts {
     }
    for (grep(/\.tfm$/,@filenames)) {
       $needdir=1;
-      print "\t\t INSTALL tfm $_\n";
+      print "\t\tINSTALL tfm $_\n";
 ($FileBase,$Filepath,$Filesuffix) = fileparse($_,"\.[A-z]*");
       if ($needdir) {
          &SYSTEM("mkdir -p $DEST/fonts/tfm/$Foundry/$package");
@@ -5812,7 +5838,7 @@ sub MAKEflatten {
 sub flatten_dirtree {
   my ($package) = @_;
 
-  print "\t SPECIAL flatten $package\n";
+  print "\tSPECIAL flatten $package\n";
 
   # cm-super et al. need to intervene at this point.
   &run_prehook ($package);
@@ -5855,7 +5881,7 @@ sub MAKEnosymlinks {
   &setup;
   &xchdir ("$DEST/doc/$whichdocformat/$package");
 
-  print "\t SPECIAL MAKEnosymlinks $package (after setup)\n";
+  print "\tSPECIAL MAKEnosymlinks $package (after setup)\n";
   &SYSTEM ("find . -type l | xargs --no-run-if-empty $RM");
 
   # May need to intervene at this point.
@@ -5866,7 +5892,7 @@ sub MAKEnosymlinks {
 }
 
 sub MAKEaqcm {
-  print "\t SPECIAL $package";
+  print "\tSPECIAL $package";
 
   # sort of flatten, but not completely (keep the 'examples' subdir)
   &xchdir($packagedir);
@@ -5882,17 +5908,17 @@ sub MAKEaqcm {
 sub MAKEarabi {
   &xchdir ("$packagedir/arabi/texmf");  # author will remove these next time
   #
-  print "\t SPECIAL $package - removing microsoft and nonfree\n";
+  print "\tSPECIAL $package - removing microsoft and nonfree\n";
   &SYSTEM('find -name microsoft -o -name nonfree | xargs rm -rf');
   #
-  print "\t SPECIAL $package - rearranging for tds\n";
+  print "\tSPECIAL $package - rearranging for tds\n";
   &SYSTEM ("mkdir -p tex; mv latex tex");
   &SYSTEM ("$RM tex/latex/arabi/updmap.cfg");
   &SYSTEM ("$MV tex/latex/arabi/poetry.sty tex/latex/arabi/arabipoetry.sty");
   &SYSTEM ("$MV tex/latex/arabi/bblopts.cfg doc/latex/arabi");
   &SYSTEM ("rm -rf dvips");
   #
-  print "\t SPECIAL $package - copying to $DEST\n";
+  print "\tSPECIAL $package - copying to $DEST\n";
   &SYSTEM ("mkdir -p $DEST");
   &SYSTEM ("$CP -r * $DEST/");
 }
@@ -5900,24 +5926,24 @@ sub MAKEarabi {
 sub MAKEarabtex {
   &xchdir ($packagedir);
   #
-  print "\t SPECIAL $package: removing top-level links\n";
+  print "\tSPECIAL $package: removing top-level links\n";
   &SYSTEM('for f in apatch.sty arabtex.tex hebtex.tex hepatch.sty; do test -h $f && rm -v $f; done');
   #
-  print "\t SPECIAL $package: removing top-level tgz's\n";
+  print "\tSPECIAL $package: removing top-level tgz's\n";
   &SYSTEM('for f in *.tgz; do rm -v $f; done');
   #
-  print "\t SPECIAL $package: removing bitmap fonts\n";
+  print "\tSPECIAL $package: removing bitmap fonts\n";
   &SYSTEM("rm -rf laser.pk");
   #
-  print "\t SPECIAL $package: renaming arabtex.htm\n";
+  print "\tSPECIAL $package: renaming arabtex.htm\n";
   &SYSTEM('mv doc/html/arabtex.htm arabtex1.htm');
   &SYSTEM('mv doc/txt/arabtex.htm arabtex2.htm');
   #
-  print "\t SPECIAL $package: flatten\n";
+  print "\tSPECIAL $package: flatten\n";
   &xchdir ("..");
   &MAKEflatten ();
   #
-  print "\t SPECIAL $package: removing redundant files\n";
+  print "\tSPECIAL $package: removing redundant files\n";
   &SYSTEM("rm -rf doc texinput");
 }
 
@@ -5966,7 +5992,7 @@ sub MAKEborceux {
 sub MAKEeskdx {
  &setup;
  &xchdir ("$DEST/doc/$whichdocformat/$package");
- print "\t SPECIAL $package: flatten unpacked/ dir (only)\n";
+ print "\tSPECIAL $package: flatten unpacked/ dir (only)\n";
  &SYSTEM ("$MV unpacked/Makefile Makefile.unpacked");
  &SYSTEM ("$MV unpacked/* .");
  &SYSTEM ("rmdir unpacked");
@@ -5986,7 +6012,7 @@ sub MAKElh {
   &xchdir ($DOCDIR);
   #
   # basically have several tds hiers to unzip, with some cleanups.
-  print "\t SPECIAL $package: unzip etc.\n";
+  print "\tSPECIAL $package: unzip etc.\n";
   for my $zip (<*.zip>) {
     &SYSTEM ("cd $DEST && unzip -q -o $DOCDIR/$zip; $RM $DOCDIR/$zip");
   }
@@ -6006,11 +6032,11 @@ sub MAKEmetauml {
 sub MAKEgermbib {
   &xchdir ($packagedir);
   #
-  print "\t SPECIAL $package remove symlinks\n";
+  print "\tSPECIAL $package remove symlinks\n";
   &SYSTEM ("find . -type l | xargs --no-run-if-empty rm");
   #
   # we can't conflict with standard apalike.sty.
-  print "\t SPECIAL $package rename second apalike.sty\n";
+  print "\tSPECIAL $package rename second apalike.sty\n";
   &SYSTEM ("$MV styles/apalike.sty styles/apalike.germbib_sty");
   #
   &xchdir ("..");
@@ -6072,7 +6098,7 @@ sub MAKEpbdiagram {
 sub MAKExkeyval {
   # needs files in both latex and generic.
   &MAKEflatten ();
-  print "\t SPECIAL $package moving .tex\n";
+  print "\tSPECIAL $package moving .tex\n";
   my $generic = "$DEST/tex/generic/$package/";
   &mv_with_mkdir ("*key*.tex xkvutils.tex xkvtxhdr.tex", $generic);
 }
@@ -6155,13 +6181,13 @@ sub MAKEae {
 sub MAKEdevanagr {
  &xchdir ($packagedir);
  #
- print "\t SPECIAL $package: renaming README files\n";
+ print "\tSPECIAL $package: renaming README files\n";
  &SYSTEM('for f in *; do test -r $f/README && mv $f/README README.$f; done');
  #
- print "\t SPECIAL $package: moving .c and .exe to /tmp\n";
+ print "\tSPECIAL $package: moving .c and .exe to /tmp\n";
  &SYSTEM('mv bin/devnag.c bin/devnag.exe /tmp');
  #
- print "\t SPECIAL $package: flatten\n";
+ print "\tSPECIAL $package: flatten\n";
  &xchdir ("..");
  &MAKEflatten;
  print "YOU-MUST-DO! update /tmp/devnag.c and devnag.exe into Build\n";
@@ -6173,7 +6199,7 @@ sub MAKEdisser
 {
   &setup;
   &xchdir ("$DEST/doc/$whichdocformat/$package");
-  print "\t SPECIAL $package\n";
+  print "\tSPECIAL $package\n";
   &SYSTEM ("$MV -f src/* .");
   &buildfilelist;
   &donormal ("nosetup");
@@ -6346,10 +6372,10 @@ sub MAKEelhyphen {
  &buildfilelist;
  &donormal;
 
- print "\t SPECIAL $package: lowercase names\n";
+ print "\tSPECIAL $package: lowercase names\n";
  &SYSTEM('for f in GR*hyph*.tex; do mv $f `echo $f | tr A-Z a-z`; done');
 
- print "\t SPECIAL $package: install gr*hyph.tex files\n";
+ print "\tSPECIAL $package: install gr*hyph.tex files\n";
  my $generichyphdir = "$TOPDEST/texmf-dist/tex/generic/hyphen";
  &SYSTEM("mkdir -p $generichyphdir");
  &SYSTEM("$MV gr*hyph*.tex $generichyphdir");
@@ -6384,7 +6410,7 @@ sub MAKEltt {
 # pstricks packages usually support both plain and latex.
 #
 sub MAKEpst {
-  print "\t SPECIAL MAKEpst - starts for $package";
+  print "\tSPECIAL MAKEpst - starts for $package";
   # pst-laboObj.tex, pst-fp.sty, pst-vehicle need special cases:
   $standardtex = qq!^(($package(Obj)?)|pst-fp|ListVehicles)\.(tex|sty)!;
   $whichformat='generic';
@@ -6479,7 +6505,7 @@ sub MAKEwilson {
 
    my $target = "$docdir/$d";
    next if ! -d $target;  # samples/readme files
-   print "\t PROCESS Wilson subdir $d\n";
+   print "\tPROCESS Wilson subdir $d\n";
    &xchdir ($target);
 
    for my $f (glob ("try*"), glob ("*.pdf"), "README") {
@@ -6628,7 +6654,7 @@ sub MAKEjadetex {
 sub MAKElfb {
   print "MAKE$package - remove pregenerated pk files\n";
   &MAKEflatten ();
-  print "\t SPECIAL removing lfb PK files\n";
+  print "\tSPECIAL removing lfb PK files\n";
   &SYSTEM("rm *pk");
 }
 
@@ -6704,7 +6730,7 @@ sub MAKEjapaneseotf {
 }
 
 sub MAKEieeetran {
- print "\t SPECIAL $package - renaming README files, then flatten\n";
+ print "\tSPECIAL $package - renaming README files, then flatten\n";
  chdir ($packagedir) || die "chdir($packagedir) failed: $!";
  &SYSTEM('for f in *; do test -r $f/README && mv $f/README README.$f; done');
  chdir ("..");
@@ -6716,7 +6742,7 @@ sub MAKEieeetran {
 sub MAKEbardiag {
  &setup;
  &xchdir ("$DEST/doc/latex/$package");
- print "\t SPECIAL $package - no symlinks, one-level flattening of doc dir\n";
+ print "\tSPECIAL $package - no symlinks, one-level flattening of doc dir\n";
  &SYSTEM ("find . -type l | xargs --no-run-if-empty rm");
  &SYSTEM ("$MV doc/* .");
  &buildfilelist;
@@ -6732,7 +6758,7 @@ sub MAKEmathpazo {
 }
 
 sub MAKEhaprosper {
- print "\t SPECIAL copying HA-prosper\n";
+ print "\tSPECIAL copying HA-prosper\n";
  &setup ("nocopytodoc"); # create dirs but that's all
  &xchdir("$packagedir");
  &SYSTEM("mkdir -p $DEST");
@@ -6798,7 +6824,7 @@ sub MAKEfontinst {
   &runjob("$CP -r source $DEST/source/fontinst/base");
   &runjob("$CP -r latex/* $DEST/tex/latex/fontinst");
   &runjob("$CP -r inputs/* $DEST/tex/fontinst");
-  print "\t YOU-MUST-DO $package copy fontinst.bat to bin/windows\n";
+  print "\tYOU-MUST-DO $package copy fontinst.bat to bin/windows\n";
 }
 
 
@@ -6810,7 +6836,7 @@ sub I {
 }
 
 sub MAKEcjk_common {
-  print "\t SPECIAL $package wholesale rearranging for cjk\n";
+  print "\tSPECIAL $package wholesale rearranging for cjk\n";
 
   &xchdir ($packagedir);
   # also need cjk doc tarball. would be nice if they were combined.
@@ -7323,7 +7349,7 @@ sub prehook_pod2man {
 #  chomp (my $no_lmtx_platforms = `$grep | sed -e 1d -e 's/^ *//'`);
 #  die "could not find no_lmtx_platforms in $ap" if ! $no_lmtx_platforms;
 #  my @no_lmtx_platforms = split (/,/, $no_lmtx_platforms);
-#  print "\t no_lmtx_platforms = @no_lmtx_platforms\n";
+#  print "\tno_lmtx_platforms = @no_lmtx_platforms\n";
 #  #
 #  my $w_bindir = "$TOPDEST/bin/windows";
 #  &xmkdir ($w_bindir);
@@ -7382,9 +7408,9 @@ sub POSTcontext {
 
   # what we unpack.
   my $ctan_ctx_archives = "$ctan_base/archives";
-  print "\t ctan_root=$ctan_root\n";
-  print "\t ctan_ctx_archives=$ctan_ctx_archives\n";
-  print "\t ls -C $ctan_ctx_archives:\n";
+  print "\tctan_root=$ctan_root\n";
+  print "\tctan_ctx_archives=$ctan_ctx_archives\n";
+  print "\tls -C $ctan_ctx_archives:\n";
   print `ls -C $ctan_ctx_archives`;
 
   print "still POST$package - construct README.TEXLIVE from nonfree.zip\n";
@@ -7447,7 +7473,7 @@ sub POSTcontext_legacy {
 #
 sub remove_files_of_pkg {
   my ($pkg) = @_;
-  print "\t RM files for package $pkg\n";
+  print "\tRM files for package $pkg\n";
 
   # find files for PKG.
   chomp (my @files = `tlpfiles $pkg`);
@@ -7486,18 +7512,18 @@ sub bindirs_symlink {
   my $linktarget = "../../$DEST_TREE";
   $linktarget .= "/$intermediate_dirs";
   $linktarget .= "/$exec";
-  print ("\t bindirs_symlink: linktarget = $linktarget\n");
+  print ("\tbindirs_symlink: linktarget = $linktarget\n");
   #
   if (! $linkname) {
     ($linkname = $exec) =~ s,.*/,,;  # just the basename
     $linkname =~ s,\.[^./]+$,,;         # rm extension too
   }
-  print ("\t bindirs_symlink: linkname = $linkname\n");
+  print ("\tbindirs_symlink: linkname = $linkname\n");
 
   chomp (my @platforms = `cd $Master/bin && ls`);
-  print ("\t bindirs_symlink: platforms = @platforms\n");
+  print ("\tbindirs_symlink: platforms = @platforms\n");
   for my $p (@platforms) {
-    print ("\t   bindirs_symlink: considering platform $p\n");
+    print ("\t  bindirs_symlink: considering platform $p\n");
     next if $p =~ /win32|windows/;  # windows handled separately
     next if $p eq "man";            # non-platform pain
     next if grep { $_ eq $p } @omit_platforms;
@@ -7676,15 +7702,15 @@ sub POSTbiber {
     #(my $biber_platform = $archive) =~ s/$package.*-(.*?)\.(zip|tar\..z)/$1/;
     die "failed to get biber platform name from $archive, goodbye"
       if ! $biber_platform;
-    print "\t *** got biber_platform=$biber_platform from archive=$archive\n";
+    print "\t*** got biber_platform=$biber_platform from archive=$archive\n";
     #
     my $tl_platform = $tl_platform{$biber_platform};
     die "unknown biber platform $biber_platform (from $archive), goodbye"
       if ! $tl_platform;
-    print "\t got tl_platform=$tl_platform\n";
+    print "\tgot tl_platform=$tl_platform\n";
     #
     if ($tl_platform eq "x86_64-solaris") {
-      print "\t skipped biber binary for $tl_platform\n";
+      print "\tskipped biber binary for $tl_platform\n";
       next;
     }
 
@@ -8474,8 +8500,24 @@ sub POSToptex { # its own format, so under {tex,doc}/base
   &mv_with_mkdir ("README", "doc/*", "$DEST/doc/$package/base");
 }
 
+sub POSTosglecture {
+  print "POST$package - install osgdocmk script\n";
+  
+  &POST_do_man ("doc/$whichdocformat/$package/osgdocmk/man");  
+
+  # the main scripts sources.
+  my $dest_scripts = "$DEST/scripts/$package";
+  &mv_with_mkdir ("osgdocmk/scripts/*", $dest_scripts);
+  
+  # make the copy for Build in the linked_scripts subdir.
+  &xchdir ("$DEST/scripts");
+  &build_scripts_copy ("$package/osgdocmk");
+  
+  &bindirs_link ("osgdocmk");
+}
+
 sub POSTpagelayout {
-  print "POST$package - man pages\n";
+  print "POST$package - man pages in scripts/\n";
   &POST_do_man ("scripts/$package");
 }
 
@@ -8898,7 +8940,7 @@ sub POST_onelevel {
   chomp (my @bst = `find . -name \*.bst`);
   my $dest_bst = "$DEST/bibtex/bst/$package";
   for my $bst (@bst) {
-    print "\t  onelevel: renaming bst $bst to $dest_bst\n";
+    print "\t onelevel: renaming bst $bst to $dest_bst\n";
     &mv_with_mkdir ($bst, $dest_bst);
   }
 
@@ -8934,7 +8976,7 @@ sub POST_onelevel {
       next;
     }
     my $dest = "$DEST/$destdir/$thisformat/$package";
-    print "\t  onelevel: renaming $dir to $dest\n";
+    print "\t onelevel: renaming $dir to $dest\n";
     &rename_with_mkdir ($dir, $dest);
   }
   
@@ -8947,12 +8989,12 @@ sub POST_onelevel {
   for my $subdir (("data", "logos")) {
     next unless -d $subdir;
     my $dest = "$DEST/tex/$whichformat/$package/$subdir";
-    print "\t  onelevel: renaming special subdir $subdir to $dest\n";
+    print "\t onelevel: renaming special subdir $subdir to $dest\n";
     &rename_with_mkdir ($subdir, $dest);
   }
 
   # move files in doc[s]/ up to cwd. If there are clashes, will error out.
-  print "\t  onelevel: moving doc[s]/ up a level\n";
+  print "\t onelevel: moving doc[s]/ up a level\n";
   for my $doc (glob ("*doc*")) {
     &xsystem ("$MV $doc/* .") if -d $doc
   }
@@ -8962,7 +9004,7 @@ sub POST_onelevel {
   # anything in subdirs.
   my $srcdest = "$DEST/source/$whichformat/$package";
   if (glob ("$srcdest/*.ins") || glob ("$srcdest/*.dtx")) {
-    print "\t  onelevel: doing runins in installed $srcdest\n";
+    print "\t onelevel: doing runins in installed $srcdest\n";
     &runins_subdir ($srcdest);
   }
 }
@@ -9013,7 +9055,7 @@ sub POST_do_man {
   &xmkdir ($mandest);
   chomp (my $origdir = `pwd`);
   &xchdir ($DEST);
-  &SYSTEM ("$MV $src_mandir/*.1 $mandest || echo '*** no *.1 in $src_mandir'")
+  &SYSTEM ("$MV $src_mandir/*.1 $mandest || echo '*** POST_do_man: no *.1 in $src_mandir'")
     unless $src_mandir eq $mandest;
   &tl_man_to_pdf ();
   &xchdir ($origdir);
@@ -9046,7 +9088,7 @@ sub POST_preserve_bin {
   my $lastarg = $_[$#_];
   if (ref $lastarg && $lastarg =~ /.*ARRAY.*/) {
     @platforms = @$lastarg;
-    print "\t got explicit platform list: @platforms\n";
+    print "\tgot explicit platform list: @platforms\n";
     pop (@_);
   } else {
     chomp (@platforms = `cd $Master/bin && ls | grep -vw man`);
